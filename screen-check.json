@@ -1,0 +1,67 @@
+{
+  "screens": [
+    {
+      "id": "home",
+      "name": "홈 대표 프로젝트",
+      "route": "/",
+      "entry": "app/page.tsx",
+      "scenarios": [{
+        "id": "featured-publish",
+        "watch": ["lib/project-sort.ts"],
+        "given": "퍼블리싱 데이터가 있는 상태에서 홈의 프로젝트 영역을 연다.",
+        "action": "퍼블리싱 탭의 카드 제목과 순서를 전체 퍼블리싱 목록의 All 탭과 비교한다.",
+        "expect": "홈에는 시작일이 최신인 프로젝트부터 최대 8개가 All 목록 앞부분과 같은 순서로 표시된다."
+      }]
+    },
+    {
+      "id": "project-index",
+      "name": "프로젝트 유형 선택",
+      "route": "/projects",
+      "entry": "app/projects/page.tsx",
+      "scenarios": [{
+        "id": "choose-type",
+        "watch": ["app/projects/page.tsx"],
+        "action": "FE와 퍼블리싱 카드의 들어가기 링크를 각각 연다.",
+        "expect": "각 링크가 선택한 유형의 프로젝트 목록으로 연결된다."
+      }]
+    },
+    {
+      "id": "fe-list",
+      "name": "FE 프로젝트 목록",
+      "route": "/projects/fe",
+      "entry": "app/projects/[type]/page.tsx",
+      "scenarios": [{
+        "id": "start-date-order",
+        "watch": ["lib/site-data.ts"],
+        "action": "카드에 표시된 개발 기간을 따라 목록을 위에서부터 읽는다.",
+        "expect": "시작일이 최신인 카드가 먼저 나오고 시작일이 같으면 종료일이 최신인 카드가 앞선다. AI Builder가 프리비아 호텔 상세보다 먼저 표시된다.",
+        "test": "scripts/verify-content.cjs"
+      }]
+    },
+    {
+      "id": "publish-list",
+      "name": "퍼블리싱 프로젝트 목록",
+      "route": "/projects/publish",
+      "entry": "app/projects/[type]/page.tsx",
+      "scenarios": [{
+        "id": "filter-and-sort",
+        "watch": ["components/publish-project-tabs.tsx"],
+        "given": "Responsive 분류에 프로젝트가 두 건 이상 있다.",
+        "action": "All 탭의 날짜를 확인한 뒤 Responsive 탭으로 바꾼다.",
+        "expect": "All은 시작일 최신순이고, Responsive에는 반응형 항목만 같은 정렬 기준으로 표시된다."
+      }]
+    },
+    {
+      "id": "detail",
+      "name": "프로젝트 상세",
+      "route": "/projects/[type]/[slug]",
+      "entry": "app/projects/[type]/[slug]/page.tsx",
+      "scenarios": [{
+        "id": "open-by-slug",
+        "watch": ["app/projects/[type]/[slug]/page.tsx"],
+        "action": "FE 목록에서 AI Builder 카드를 열고 상세 제목과 개발 기간을 카드와 비교한다.",
+        "expect": "목록 순위가 바뀌어도 같은 프로젝트의 상세 정보가 열린다."
+      }]
+    }
+  ]
+}

@@ -1,0 +1,492 @@
+[
+  {
+    "Type": "responsive",
+    "Image": "tourvis-air",
+    "Title": "투어비스 항공",
+    "Link": "https://air.tourvis.com/",
+    "Text": "반응형, 퍼블리싱",
+    "Skill": "HTML5, javascript, SCSS, gulp",
+    "Date": "2022.11 ~ 2023.04",
+    "Percent": "100"
+  },
+  {
+    "Type": "responsive",
+    "Image": "tourvis",
+    "Title": "투어비스 공통 리뉴얼",
+    "Link": "",
+    "Text": "반응형, 퍼블리싱",
+    "Skill": "HTML5, javascript, SCSS, gulp",
+    "Date": "2022.04 ~ 2022.07",
+    "Percent": "100"
+  },
+  {
+    "Type": "responsive",
+    "Image": "matongCeo",
+    "Title": "마통 사장님",
+    "Link": "https://mtpartner.msgtong.com/",
+    "Text": "반응형, 퍼블리싱",
+    "Skill": "HTML5, Gulp, SCSS, jQuery",
+    "Date": "2021.02 ~ 2021.04",
+    "Percent": "100"
+  },
+  {
+    "Type": "responsive",
+    "Image": "matong",
+    "Title": "마통 리뉴얼",
+    "Link": "https://www.msgtong.com/",
+    "Text": "반응형, 퍼블리싱",
+    "Skill": "HTML5, Gulp, SCSS, jQuery",
+    "Date": "2020.11 ~ 2021.01",
+    "Percent": "100"
+  },
+  {
+    "Type": "responsive",
+    "Image": "maemoinfo",
+    "Title": "매출모아 소개",
+    "Link": "https://info.maemo.co.kr/",
+    "Text": "반응형, 퍼블리싱",
+    "Skill": "HTML5, Gulp, SCSS, jQuery",
+    "Date": "2020.07 ~ 2020.08",
+    "Percent": "100"
+  },
+  {
+    "Type": "responsive",
+    "Image": "maemobusiness",
+    "Title": "매출모아 영업사원",
+    "Link": "https://www.maemo.biz/",
+    "Text": "반응형, 퍼블리싱",
+    "Skill": "HTML5, Gulp, SCSS, jQuery",
+    "Date": "2020.03 ~ 2020.06",
+    "Percent": "100"
+  },
+  {
+    "Type": "responsive",
+    "Image": "matongadmin",
+    "Title": "마통 관리자",
+    "Link": "",
+    "Text": "반응형, 퍼블리싱",
+    "Skill": "HTML5, Gulp, SCSS, jQuery",
+    "Date": "2019.08 ~ 2019.12",
+    "Percent": "100"
+  },
+  {
+    "Type": "responsive",
+    "Image": "matonggu",
+    "Title": "마통-구",
+    "Link": "",
+    "Text": "반응형, 퍼블리싱",
+    "Skill": "HTML5, Gulp, SCSS, jQuery",
+    "Date": "2019.05 ~ 2019.07",
+    "Percent": "100"
+  },
+  {
+    "Type": "responsive",
+    "Image": "maemoadmin",
+    "Title": "매출모아 관리자",
+    "Link": "",
+    "Text": "반응형, 퍼블리싱",
+    "Skill": "HTML5, Gulp, SCSS, jQuery",
+    "Date": "2018.11 ~ 2019.03",
+    "Percent": "100"
+  },
+  {
+    "Type": "responsive",
+    "Image": "maemo",
+    "Title": "매출모아 사용자",
+    "Link": " https://www.maemo.co.kr/",
+    "Text": "반응형, 퍼블리싱",
+    "Skill": "HTML5, Gulp, SCSS, jQuery",
+    "Date": "2018.04 ~ 2018.10",
+    "Percent": "100"
+  },
+  {
+    "Type": "responsive",
+    "Image": "baruni",
+    "Title": "바른아이 한의원",
+    "Link": "",
+    "Text": "반응형, 퍼블리싱",
+    "Skill": "HTML5, Gulp, SCSS, jQuery",
+    "Date": "2017.09 ~ 2017.10",
+    "Percent": "100"
+  },
+  {
+    "Type": "responsive",
+    "Image": "smart",
+    "Title": "Smart Order",
+    "Link": "",
+    "Text": "반응형, 퍼블리싱",
+    "Skill": "HTML5, Gulp, SCSS, jQuery",
+    "Date": "2017.08 ~ 2017.09",
+    "Percent": "100"
+  },
+  {
+    "Type": "responsive",
+    "Image": "calidas",
+    "Title": "Calidas",
+    "Link": "",
+    "Text": "반응형, 퍼블리싱",
+    "Skill": "HTML5, Gulp, SCSS, jQuery",
+    "Date": "2017.06 ~ 2017.07",
+    "Percent": "100"
+  },
+  {
+    "Type": "responsive",
+    "Image": "domolab",
+    "Title": "Domo Lab",
+    "Link": "",
+    "Text": "반응형, 퍼블리싱",
+    "Skill": "HTML5, SCSS, jQuery",
+    "Date": "2017.03 ~ 2017.05",
+    "Percent": "100"
+  },
+  {
+    "Type": "responsive",
+    "Image": "kam",
+    "Title": "한국갈등조정가협의회",
+    "Link": "",
+    "Text": "반응형, 퍼블리싱",
+    "Skill": "HTML5, SCSS, jQuery",
+    "Date": "2017.01 ~ 2017.02",
+    "Percent": "100"
+  },
+  {
+    "Type": "responsive",
+    "Image": "landmark72",
+    "Title": "Landmark72",
+    "Link": "",
+    "Text": "반응형, 퍼블리싱",
+    "Skill": "HTML5, SCSS, jQuery",
+    "Date": "2016.10 ~ 2016.12",
+    "Percent": "100"
+  },
+  {
+    "Type": "basic",
+    "Image": "sirona",
+    "Title": "Sirona 마이크로사이트",
+    "Link": "",
+    "Text": "퍼블리싱",
+    "Skill": "HTML5, SCSS, jQuery",
+    "Date": "2016.09 ~ 2016.09",
+    "Percent": "100"
+  },
+  {
+    "Type": "responsive",
+    "Image": "styleaon",
+    "Title": "Style Aon",
+    "Link": "",
+    "Text": "반응형, 퍼블리싱",
+    "Skill": "HTML5, SCSS, jQuery",
+    "Date": "2016.07 ~ 2016.10",
+    "Percent": "100"
+  },
+  {
+    "Type": "responsive",
+    "Image": "whatinfo",
+    "Title": "Whatinfo",
+    "Link": "",
+    "Text": "반응형, 퍼블리싱",
+    "Skill": "HTML5, SCSS, jQuery",
+    "Date": "2016.05 ~ 2016.07",
+    "Percent": "100"
+  },
+  {
+    "Type": "responsive",
+    "Image": "finecom",
+    "Title": "화인컴SE",
+    "Link": "",
+    "Text": "반응형, 퍼블리싱(스크립트 지원 및 서브 페이지)",
+    "Skill": "HTML5, CSS, jQuery",
+    "Date": "2016.03 ~ 2016.04",
+    "Percent": "40"
+  },
+  {
+    "Type": " basic",
+    "Image": "anf",
+    "Title": "ANF",
+    "Link": "",
+    "Text": "퍼블리싱(스크립트 지원 및 서브 페이지)",
+    "Skill": "HTML5, CSS, jQuery",
+    "Date": "2016.02 ~ 2016.03",
+    "Percent": "60"
+  },
+  {
+    "Type": "responsive",
+    "Image": "tm",
+    "Title": "강변 테크노마트",
+    "Link": "http://www.tm21.com/",
+    "Text": "반응형, 퍼블리싱(스크립트 지원 및 서브 페이지)",
+    "Skill": "HTML5, CSS, jQuery",
+    "Date": "2016.01 ~ 2016.02",
+    "Percent": "50"
+  },
+  {
+    "Type": " basic",
+    "Image": "uto",
+    "Title": "유토이미지",
+    "Link": "",
+    "Text": "퍼블리싱(스크립트 지원 및 서브 페이지)",
+    "Skill": "HTML5, CSS, jQuery",
+    "Date": "2016.01 ~ 2016.01",
+    "Percent": "40"
+  },
+  {
+    "Type": "responsive",
+    "Image": "kt",
+    "Title": "KT 대전인재개발원",
+    "Link": "http://kthrd.com/index.do",
+    "Text": "반응형, 퍼블리싱(스크립트 지원 및 서브 페이지)",
+    "Skill": "HTML5, CSS, jQuery",
+    "Date": "2015.12 ~ 2015.12",
+    "Percent": "50"
+  },
+  {
+    "Type": "responsive",
+    "Image": "e2l",
+    "Title": "E2L",
+    "Link": "http://e2l.kr/index.e2l",
+    "Text": "반응형, 퍼블리싱, 원페이지 스크롤",
+    "Skill": "HTML5, CSS, jQuery",
+    "Date": "2015.11 ~ 2015.11",
+    "Percent": "100"
+  },
+  {
+    "Type": " basic",
+    "Image": "police",
+    "Title": "경찰대학",
+    "Link": "http://www.police.ac.kr/",
+    "Text": "퍼블리싱(스크립트 지원 및 서브 페이지)",
+    "Skill": "HTML5, CSS, jQuery",
+    "Date": "2015.10 ~ 2015.11",
+    "Percent": "60"
+  },
+  {
+    "Type": " basic",
+    "Image": "2015seoul",
+    "Title": "2015 서울사진축제 공모 페이지",
+    "Link": "",
+    "Text": "퍼블리싱",
+    "Skill": "HTML5, CSS, jQuery",
+    "Date": "2015.09 ~ 2015.09",
+    "Percent": "100"
+  },
+  {
+    "Type": " basic",
+    "Image": "texpert",
+    "Title": "TEXPERT",
+    "Link": "",
+    "Text": "퍼블리싱",
+    "Skill": "HTML5, CSS, jQuery",
+    "Date": "2015.09 ~ 2015.09",
+    "Percent": "100"
+  },
+  {
+    "Type": " basic",
+    "Image": "kisdi-eng",
+    "Title": "KISDI 영문 마이크로 웹사이트",
+    "Link": "",
+    "Text": "퍼블리싱",
+    "Skill": "HTML, CSS, jQuery",
+    "Date": "2015.06 ~ 2015.08",
+    "Percent": "100"
+  },
+  {
+    "Type": "mobile",
+    "Image": "kisdi-mobile",
+    "Title": "KISDI 모바일",
+    "Link": "",
+    "Text": "모바일, 퍼블리싱",
+    "Skill": "HTML, CSS, jQuery",
+    "Date": "2015.06 ~ 2015.08",
+    "Percent": "100"
+  },
+  {
+    "Type": "responsive",
+    "Image": "suntex",
+    "Title": "성광",
+    "Link": "http://www.suntex.co.kr/",
+    "Text": "반응형, 퍼블리싱",
+    "Skill": "HTML5, CSS, jQuery",
+    "Date": "2015.05 ~ 2015.06",
+    "Percent": "100"
+  },
+  {
+    "Type": "responsive",
+    "Image": "safety",
+    "Title": "2015 안전문화대상",
+    "Link": "",
+    "Text": "반응형, 퍼블리싱",
+    "Skill": "HTML5, CSS, jQuery",
+    "Date": "2015.04 ~ 2015.05",
+    "Percent": "100"
+  },
+  {
+    "Type": "responsive",
+    "Image": "baynex",
+    "Title": "Baynex",
+    "Link": "",
+    "Text": "반응형, 퍼블리싱",
+    "Skill": "HTML5, CSS, jQuery",
+    "Date": "2015.03 ~ 2015.05",
+    "Percent": "100"
+  },
+  {
+    "Type": "accessibility",
+    "Image": "kari",
+    "Title": "현대자동차 그룹 글로벌 경영연구소",
+    "Link": "",
+    "Text": "웹접근성",
+    "Skill": "Accessibility",
+    "Date": "2015.04 ~ 2015.04",
+    "Percent": "100"
+  },
+  {
+    "Type": "responsive",
+    "Image": "woojin",
+    "Title": "우진화학",
+    "Link": "",
+    "Text": "반응형, 퍼블리싱",
+    "Skill": "HTML5, CSS, jQuery",
+    "Date": "2015.03 ~ 2015.04",
+    "Percent": "100"
+  },
+  {
+    "Type": " basic",
+    "Image": "epson",
+    "Title": "Epson 마이크로 사이트",
+    "Link": "",
+    "Text": "퍼블리싱",
+    "Skill": "HTML5, CSS, jQuery",
+    "Date": "2015.02 ~ 2015.03",
+    "Percent": "100"
+  },
+  {
+    "Type": "responsive",
+    "Image": "galderma",
+    "Title": "Galderma Korea",
+    "Link": "",
+    "Text": "반응형, 퍼블리싱",
+    "Skill": "HTML5, CSS, jQuery",
+    "Date": "2014.12 ~ 2015.01",
+    "Percent": "100"
+  },
+  {
+    "Type": "responsive",
+    "Image": "colormate",
+    "Title": "Colormate webzine",
+    "Link": "",
+    "Text": "반응형, 퍼블리싱",
+    "Skill": "HTML5, CSS, jQuery",
+    "Date": "2014.11 ~ 2014.12",
+    "Percent": "100"
+  },
+  {
+    "Type": " basic",
+    "Image": "2014seoul",
+    "Title": "2014 서울사진축제",
+    "Link": "",
+    "Text": "퍼블리싱",
+    "Skill": "HTML, CSS, jQuery",
+    "Date": "2014.10 ~ 2014.11",
+    "Percent": "100"
+  },
+  {
+    "Type": " basic",
+    "Image": "bnpsystem",
+    "Title": "Bnpsystem",
+    "Link": "",
+    "Text": "퍼블리싱",
+    "Skill": "HTML, CSS, jQuery",
+    "Date": "2014.09 ~ 2014.10",
+    "Percent": "100"
+  },
+  {
+    "Type": " basic",
+    "Image": "neighbor",
+    "Title": "이웃",
+    "Link": "",
+    "Text": "퍼블리싱",
+    "Skill": "HTML, CSS, jQuery",
+    "Date": "2014.09 ~ 2014.10",
+    "Percent": "100"
+  },
+  {
+    "Type": " basic",
+    "Image": "at",
+    "Title": "AT 농수산식품공사 생생정보",
+    "Link": "",
+    "Text": "퍼블리싱",
+    "Skill": "HTML, CSS, jQuery",
+    "Date": "2014.08 ~ 2014.09",
+    "Percent": "100"
+  },
+  {
+    "Type": " basic accessibility",
+    "Image": "kisdi",
+    "Title": "KISDI방송뉴미디어 통계정보시스템",
+    "Link": "",
+    "Text": "퍼블리싱, 웹접근성",
+    "Skill": "HTML, CSS, jQuery, Accessibility",
+    "Date": "2014.07 ~ 2014.09",
+    "Percent": "100"
+  },
+  {
+    "Type": " basic",
+    "Image": "ellcranell",
+    "Title": "Ellcranell",
+    "Link": "",
+    "Text": "퍼블리싱",
+    "Skill": "HTML, CSS, jQuery",
+    "Date": "2014.07 ~ 2014.08",
+    "Percent": "100"
+  },
+  {
+    "Type": " basic",
+    "Image": "master2",
+    "Title": "Master 경찰차량 위탁관리 시스템",
+    "Link": "",
+    "Text": "퍼블리싱",
+    "Skill": "HTML, CSS, jQuery",
+    "Date": "2014.03 ~ 2014.05",
+    "Percent": "100"
+  },
+  {
+    "Type": " basic",
+    "Image": "master1",
+    "Title": "Master 법인차량 관리 시스템",
+    "Link": "http://policerepair.master.co.kr/",
+    "Text": "퍼블리싱",
+    "Skill": "HTML, CSS, jQuery",
+    "Date": "2014.03 ~ 2014.05",
+    "Percent": "100"
+  },
+  {
+    "Type": " basic",
+    "Image": "webziny",
+    "Title": "Webziny 페이지",
+    "Link": "",
+    "Text": "퍼블리싱",
+    "Skill": "",
+    "Date": "2014.01 ~ 2014.02",
+    "Percent": "100"
+  },
+  {
+    "Type": " basic",
+    "Image": "masters",
+    "Title": "마스터스 통상",
+    "Link": "",
+    "Text": "퍼블리싱",
+    "Skill": "HTML, CSS, jQuery",
+    "Date": "2013.12 ~ 2014.01",
+    "Percent": "100"
+  },
+  {
+    "Type": " basic",
+    "Image": "chvolvo",
+    "Title": "천하자동차 Volvo",
+    "Link": "",
+    "Text": "퍼블리싱",
+    "Skill": "HTML, CSS, jQuery",
+    "Date": "2013.12~  2013.12",
+    "Percent": "100"
+  }
+]
