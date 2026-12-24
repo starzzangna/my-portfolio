@@ -25,6 +25,7 @@ export interface CareerItem {
   role: string;
   company: string;
   period: string;
+  highlight?: string;
   summary: string;
   skills?: string[];
   responsibilities: CareerDetailGroup[];

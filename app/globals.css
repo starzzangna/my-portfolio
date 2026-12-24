@@ -153,6 +153,27 @@ header nav a { font-size: 0.9rem; }
 }
 .home-section { margin-top: 4rem; }
 .home-section h2 { margin-bottom: 1.25rem; }
+.company-row {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.15rem 1.5rem;
+}
+@media (max-width: 850px) {
+  .company-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .65rem .4rem;
+    padding: 1rem;
+  }
+  .company-role { grid-area: 2 / 1 / 3 / -1; }
+  .company-row h3 { font-size: 1rem; }
+  .company-row button { padding-inline: .5rem; }
+}
+@media (max-width: 359px) {
+  .company-row { grid-template-columns: minmax(0, 1fr); }
+  .company-row button { justify-self: stretch; justify-content: center; }
+}
 .home [data-focus="commerce"] {
   --accent: #185795;
   --cta-bg: #185795;

@@ -20,9 +20,10 @@ import { isAppHomePathname } from '@/lib/app-path';
 import { profile } from '@/lib/site-data';
 
 const homeLinks = [
-  { target: 'projects', label: '프로젝트' },
   { target: 'careers', label: '경력' },
+  { target: 'projects', label: '실무 프로젝트' },
   { target: 'skills', label: '기술' },
+  { target: 'personal-projects', label: '개인 프로젝트' },
 ];
 
 export function SiteHeader() {

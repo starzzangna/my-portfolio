@@ -6,6 +6,12 @@
       "route": "/",
       "entry": "app/page.tsx",
       "scenarios": [{
+        "id": "career-first",
+        "watch": ["components/career-list.tsx", "components/featured-work.tsx", "components/personal-picks.tsx", "lib/personal-picks.ts"],
+        "action": "종합과 세 분야에서 경력 보기, 상세 업무와 이전 회사 펼치기, 개인 프로젝트 상세와 전체 보기를 키보드로 확인한다.",
+        "expect": "최근 두 회사가 실무 프로젝트보다 위에 보이고, 기술 다음에 분야별 개인 프로젝트 세 건이 표시된다. 전체 목록과 상세에서 분야와 복귀 위치가 유지된다.",
+        "test": "scripts/verify-links.cjs"
+      }, {
         "id": "featured-publish",
         "watch": ["lib/project-sort.ts"],
         "given": "퍼블리싱 데이터가 있는 상태에서 홈의 프로젝트 영역을 연다.",

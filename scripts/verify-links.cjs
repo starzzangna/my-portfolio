@@ -34,19 +34,42 @@ for (const url of paths) {
     const released = html.indexOf('dateTime="2026-12"');
     const visible = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '').replace(/<[^>]+>/g, '');
     assert.equal(visible.match(/2026\.12 공개/g)?.length, 1, url);
-    assert.equal(html.match(/class="personal-project(?: |")/g)?.length, 10, url);
+    const work = html.lastIndexOf('href="' + prefix + '/projects/fe/');
+    assert.ok(activity > 0 && released > 0 && work > 0 && work < activity && work < released, url);
     for (const month of ['09', '10', '11']) {
       const time = html.indexOf('dateTime="2026-' + month + '"');
-      assert.ok(activity < time && time < released, url + ' 활동 월 누락 ' + month);
+      assert.ok(activity < time && (url === '/' ? released < activity : time < released), url + ' 활동 월 누락 ' + month);
     }
-    const work = html.lastIndexOf('href="' + prefix + '/projects/fe/');
-    const personal = html.indexOf('class="personal-project');
-    assert.ok(work !== -1 && work < activity && released < personal, url + '에서 모든 실무 카드를 개인 프로젝트보다 먼저 노출해야 합니다.');
     if (url === '/') {
-      const profile = html.match(/<section id="profile"[^>]*>([\s\S]*?)<\/section>/)?.[1];
-      const first = readData('featuredFeProjectSlugs')[0];
-      assert.ok(profile?.includes('href="' + prefix + '/projects/fe/' + first + '"') && profile.includes('설계 과정 보기'));
-      assert.ok(html.indexOf('id="other-work"') > html.indexOf('id="selected-work"') && html.indexOf('id="other-work"') < work);
+      const order = ['profile', 'careers', 'selected-work', 'other-work', 'skills', 'personal-projects', 'personal-activity'];
+      let previous = -1;
+      for (const id of order) {
+        const index = html.indexOf('id="' + id + '"');
+        assert.ok(index > previous, '홈 섹션 순서 오류 ' + id);
+        previous = index;
+      }
+      const profile = html.slice(html.indexOf('id="profile"'), html.indexOf('id="careers"'));
+      assert.ok(profile.includes('href="#careers"') && profile.includes('href="#projects"'));
+      assert.equal(profile.split('href="' + prefix + '/projects/fe/').length - 1, 3);
+      assert.ok(!profile.includes('개인 프로젝트'));
+      const careers = html.slice(html.indexOf('id="careers"'), html.indexOf('id="selected-work"'));
+      for (const [index, item] of readData('careers').entries()) {
+        assert.ok(careers.includes(item.company) && careers.includes(item.period));
+        assert.equal(careers.indexOf(item.company) < careers.indexOf('<details'), index < 2);
+        if (index < 2) assert.ok(careers.includes(item.highlight));
+      }
+      const picks = html.slice(html.indexOf('id="personal-projects"'), activity);
+      assert.ok(picks.includes('href="' + prefix + '/projects/fe#personal-projects"'));
+      assert.deepEqual([...picks.matchAll(/<article id="([^"]+)"/g)].map(match => match[1]),
+        ['commerce-admin', 'reviewdesk', 'forma-ui']);
+      assert.ok(!html.includes('class="personal-project"'));
+    } else {
+      assert.equal(html.match(/class="personal-project(?: |")/g)?.length, 10);
+      assert.ok(released < html.indexOf('class="personal-project'));
+      for (const path of paths.filter(item => /^\/projects\/[^/]+$/.test(item) && !['/projects/fe', '/projects/publish'].includes(item))) {
+        assert.ok(html.includes('<article id="' + path.split('/').pop() + '"'), path);
+        assert.ok(html.includes('href="' + prefix + path + '"'), path);
+      }
     }
   }
   if (url === '/projects/stayflow' || url === '/projects/commerce-admin') {
@@ -54,7 +77,7 @@ for (const url of paths) {
     const target = 'href="' + prefix + '/projects/' + destination + '"';
     assert.ok(html.match(/<a [^>]*data-portfolio-document[^>]*>/g)?.some(tag => tag.includes(target)), target);
   }
-  if (['/', '/projects/fe', '/projects/commerce-admin'].includes(url)) {
+  if (['/projects/fe', '/projects/commerce-admin'].includes(url)) {
     const detail = url === '/projects/commerce-admin';
     const repo = 'https://github.com/starzzangna/commerce-admin';
     const links = [repo, 'https://starzzangna.github.io/commerce-admin/', prefix + (detail ? '/#commerce-admin' : '/projects/commerce-admin')];
@@ -78,7 +101,7 @@ for (const url of paths) {
       assert.ok(fs.existsSync(path.join(pages ? dir : path.join(root, 'public'), src)), src);
     }
   }
-  if (['/', '/projects/fe', '/projects/reviewdesk'].includes(url)) {
+  if (['/projects/fe', '/projects/reviewdesk'].includes(url)) {
     const detail = url === '/projects/reviewdesk';
     const repo = 'https://github.com/starzzangna/reviewdesk';
     const links = [repo, 'https://starzzangna.github.io/reviewdesk/', prefix + (detail ? '/#reviewdesk' : '/projects/reviewdesk')];
@@ -100,10 +123,10 @@ for (const url of paths) {
       assert.ok(fs.existsSync(path.join(pages ? dir : path.join(root, 'public'), src)), src);
     }
   }
-  if (['/', '/projects/fe', '/projects/fleetops'].includes(url)) {
+  if (['/projects/fe', '/projects/fleetops'].includes(url)) {
     const detail = url === '/projects/fleetops';
     const repo = 'https://github.com/starzzangna/fleetops';
-    const links = [repo, 'https://fleetops-starzzangna.onrender.com/', prefix + (detail ? '/#fleetops' : '/projects/fleetops')];
+    const links = [repo, 'https://fleetops-starzzangna.onrender.com/', prefix + (detail ? '/projects/fe#fleetops' : '/projects/fleetops')];
     if (detail) {
       for (const file of ['docs/sql-results.json', 'scripts/bench.ts', 'server/store.ts', 'shared/stream.ts', 'tests/live.spec.ts']) {
         links.push(repo + '/blob/ccf3493cc90f6587dcd1ad30b224e7f58b51d9e6/' + file);
@@ -121,10 +144,10 @@ for (const url of paths) {
       assert.ok(fs.existsSync(path.join(pages ? dir : path.join(root, 'public'), src)), src);
     }
   }
-  if (['/', '/projects/fe', '/projects/campaign-lab'].includes(url)) {
+  if (['/projects/fe', '/projects/campaign-lab'].includes(url)) {
     const repo = 'https://github.com/starzzangna/campaign-lab';
     const detail = url === '/projects/campaign-lab';
-    const links = [repo, 'https://starzzangna.github.io/campaign-lab/', prefix + (detail ? '/#campaign-lab' : '/projects/campaign-lab')];
+    const links = [repo, 'https://starzzangna.github.io/campaign-lab/', prefix + (detail ? '/projects/fe#campaign-lab' : '/projects/campaign-lab')];
     if (detail) {
       for (const file of ['docs/measurements.json', 'scripts/measure.mjs', 'src/components/Campaign.vue', 'src/campaign.css', 'tests/editor.spec.ts']) {
         links.push(repo + '/blob/555063dcd8e7989d97586dd6ea0d0ac0a28cba43/' + file);
@@ -144,10 +167,10 @@ for (const url of paths) {
       }
     }
   }
-  if (['/', '/projects/fe', '/projects/classflow'].includes(url)) {
+  if (['/projects/fe', '/projects/classflow'].includes(url)) {
     const repo = 'https://github.com/starzzangna/classflow';
     const detail = url === '/projects/classflow';
-    const links = [repo, 'https://classflow.starzzangna.chatgpt.site/', prefix + (detail ? '/#classflow' : '/projects/classflow')];
+    const links = [repo, 'https://classflow.starzzangna.chatgpt.site/', prefix + (detail ? '/projects/fe#classflow' : '/projects/classflow')];
     if (detail) {
       for (const file of ['src/media.ts', 'src/useClass.ts', 'shared/room.ts', 'tests/recovery.spec.ts', 'tests/class.spec.ts']) {
         links.push(repo + '/blob/e0160ae6cb5c9cbf6043010ea682a91a07a9afaf/' + file);
@@ -165,12 +188,12 @@ for (const url of paths) {
       assert.ok(fs.existsSync(path.join(pages ? dir : path.join(root, 'public'), src)), src);
     }
   }
-  if (['/', '/projects/fe', '/projects/canvas-studio'].includes(url)) {
+  if (['/projects/fe', '/projects/canvas-studio'].includes(url)) {
     const repo = 'https://github.com/starzzangna/canvas-studio';
     const links = [repo, 'https://starzzangna.github.io/canvas-studio/'];
     const files = ['edited.webp'];
     if (url === '/projects/canvas-studio') {
-      links.push(prefix + '/#canvas-studio', prefix + '/projects/forma-ui', repo + '/actions/runs/50275595370');
+      links.push(prefix + '/projects/fe#canvas-studio', prefix + '/projects/forma-ui', repo + '/actions/runs/50275595370');
       files.push('conflict.webp', 'layers.webp', 'export.webp');
       for (const proof of ['60건', '1단계', '22건 통과', '위반 0건', 'IndexedDB', '9종']) assert.ok(html.includes(proof), proof);
     } else {
@@ -184,7 +207,7 @@ for (const url of paths) {
       assert.ok(fs.existsSync(path.join(pages ? dir : path.join(root, 'public'), src)), src);
     }
   }
-  if (['/', '/projects/fe', '/projects/stayflow'].includes(url)) {
+  if (['/projects/fe', '/projects/stayflow'].includes(url)) {
     const repo = 'https://github.com/starzzangna/stayflow';
     const links = [repo, 'https://starzzangna.github.io/stayflow/'];
     const files = ['desktop.webp'];
@@ -206,7 +229,7 @@ for (const url of paths) {
       assert.ok(fs.existsSync(path.join(pages ? dir : path.join(root, 'public'), src)), src);
     }
   }
-  if (['/', '/projects/fe', '/projects/forma-ui'].includes(url)) {
+  if (['/projects/fe', '/projects/forma-ui'].includes(url)) {
     const repo = 'https://github.com/starzzangna/forma-ui';
     const demo = 'https://starzzangna.github.io/forma-ui/';
     const links = [repo, demo, demo + 'storybook/index.html'];
@@ -226,7 +249,7 @@ for (const url of paths) {
     }
   }
   const detail = '/projects/gittrend-studio';
-  if (['/', '/projects/fe', detail].includes(url)) {
+  if (['/projects/fe', detail].includes(url)) {
     const repo = 'https://github.com/starzzangna/gittrend-studio';
     const demo = 'https://starzzangna.github.io/gittrend-studio/';
     const links = [repo, demo, 'https://starzzangna.github.io/starzzangna/gittrend-studio/'];
@@ -249,7 +272,7 @@ for (const url of paths) {
       assert.ok(fs.existsSync(path.join(pages ? dir : path.join(root, 'public'), src)), src + ' 누락');
     }
   }
-  if (['/', '/projects/fe', '/projects/relay'].includes(url)) {
+  if (['/projects/fe', '/projects/relay'].includes(url)) {
     const repo = 'https://github.com/starzzangna/relay-deploy-monitor';
     const links = [repo, 'https://relay-deploy-monitor.starzzangna.chatgpt.site/', 'https://starzzangna.github.io/starzzangna/relay/'];
     if (url === '/projects/relay') {

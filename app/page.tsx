@@ -1,6 +1,6 @@
-import { CareerList } from '@/components/career-list';
 import { FeaturedWork } from '@/components/featured-work';
-import { careers, getPublishProjects, skillGroups } from '@/lib/site-data';
+import { PersonalPicks } from '@/components/personal-picks';
+import { getPublishProjects, skillGroups } from '@/lib/site-data';
 
 export default function HomePage() {
   const publishing = getPublishProjects();
@@ -8,11 +8,6 @@ export default function HomePage() {
   return (
     <div className="section-shell home pb-24">
       <FeaturedWork publishing={publishing.slice(0, 8)} />
-
-      <section id="careers" tabIndex={-1} className="home-section">
-        <h2>경력</h2>
-        <CareerList items={careers} />
-      </section>
 
       <section id="skills" tabIndex={-1} className="home-section">
         <h2>기술 및 활용 경험</h2>
@@ -25,6 +20,8 @@ export default function HomePage() {
           ))}
         </dl>
       </section>
+
+      <PersonalPicks />
     </div>
   );
 }

@@ -122,6 +122,31 @@ for (const { title, spotlight, serviceCase = spotlight, outcomes } of services) 
 }
 assert.match(services[0].spotlight.result, /상품 화면.*티켓 조건/);
 const { portfolioFocuses, readFocus, withFocus, isPortfolioDocument } = loadTs('lib/portfolio-focus.ts');
+const { personalProjects, personalPicks, returnTarget } = loadTs('lib/personal-picks.ts');
+const expectedPicks = {
+  all: ['commerce-admin', 'reviewdesk', 'forma-ui'],
+  platform: ['reviewdesk', 'fleetops', 'classflow'],
+  commerce: ['commerce-admin', 'stayflow', 'gittrend-studio'],
+  publishing: ['forma-ui', 'campaign-lab', 'canvas-studio'],
+};
+for (const focus of portfolioFocuses) {
+  assert.deepEqual(Array.from(personalPicks[focus]), expectedPicks[focus]);
+  assert.ok(personalPicks[focus].every(slug => personalProjects[slug]?.every(Boolean)));
+  const search = focus === 'all' ? '' : '?focus=' + focus;
+  assert.equal(withFocus('/projects/fe#personal-projects', focus), '/projects/fe' + search + '#personal-projects');
+  for (const slug of Object.keys(personalProjects)) {
+    const destination = expectedPicks[focus].includes(slug) ? '/' : '/projects/fe';
+    assert.equal(withFocus(returnTarget('/#' + slug, focus), focus), destination + search + '#' + slug);
+  }
+  assert.equal(returnTarget('/#careers', focus), '/#careers');
+}
+assert.equal(Object.keys(personalProjects).length, 10);
+for (const slug of Object.keys(personalProjects)) {
+  assert.ok(fs.existsSync(path.join(root, 'app/projects', slug, 'page.tsx')), '개인 프로젝트 상세 누락 ' + slug);
+}
+assert.match(careers[0].highlight, /검수와 배포.*이미지 분할과 링크 배치/);
+const servicesBuilt = careers[1].responsibilities.find(group => group.title === '구축 서비스');
+assert.ok(careers[1].highlight.includes(servicesBuilt.items.length + '건'));
 const { earlyFocus } = loadTs('lib/early-focus.ts', { './portfolio-focus': { portfolioFocuses } });
 // React가 연결되기 전에도 정적 링크의 경로와 해시는 보존하고 분야만 추가한다.
 for (const search of ['?focus=commerce', '?focus=platform', '?focus=publishing', '?focus=bad', '?focus=commerce&focus=platform', '']) {
@@ -178,7 +203,7 @@ const emailTool = services[1];
 assert.equal(emailTool.spotlight.name, '이메일 제작 자동화 도구');
 assert.match(emailTool.spotlight.result, /이메일 제작.*반복 업무 단축/);
 const emailCareer = careers[0].responsibilities.find(item => item.title === emailTool.title);
-assert.doesNotMatch(JSON.stringify([emailTool, emailCareer]), /\d+\s*(?:단계|→|->)/, '이메일 제작 단계 수 노출');
+assert.doesNotMatch(JSON.stringify([emailTool, emailCareer, careers[0].highlight]), /\d+\s*(?:단계|→|->)/, '이메일 제작 단계 수 노출');
 assert.match(projects.find(item => item.slug === 'airline-admin-ui').title, /^항공 서비스 관리자/);
 assert.match(projects.find(item => item.slug === 'daum-page-build').serviceCase.result, /재배포 없이 상품 구성 변경/);
 assert.match(projects.find(item => item.slug === 'tourvis-common-rerenewal').spotlight.result, /공통 위젯으로 통합/);

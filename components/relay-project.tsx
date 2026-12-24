@@ -8,7 +8,7 @@ import { reduction, relay } from '@/lib/relay';
 
 export function RelayProject() {
   return (
-    <article className="personal-project" aria-labelledby="relay-title">
+    <article id="relay" tabIndex={-1} className="personal-project" aria-labelledby="relay-title">
       <div>
         <p className="text-sm font-semibold text-[var(--accent)]">개인 프로젝트</p>
         <h2 id="relay-title" className="mt-1 text-2xl font-bold">
