@@ -29,11 +29,24 @@ for (const url of paths) {
       assert.ok(index >= 0 && index < list && list < breadcrumb.indexOf('aria-current="page"'), '개인 프로젝트 경로 순서 오류 ' + url);
     }
     if (project) {
-      assert.ok(html.includes(project.scope) && html.includes(project.teamSize), '담당·협업 누락 ' + url);
+      const header = html.slice(html.indexOf('class="case-heading"'), html.indexOf('class="case-overview"'));
+      assert.ok([project.company, project.period, '프론트엔드 개발', project.scope].every(s => header.includes(s)), '담당 정보 누락 ' + url);
+      assert.equal(header.includes('<dt>협업</dt>'), Boolean(project.collaboration), url);
+      if (project.collaboration) assert.ok(header.includes(project.collaboration), url);
+      assert.ok(header.includes('href="#troubleshooting"') && header.includes('href="#stack"'), url);
       const content = overview.replace(/<[^>]+>/g, '');
       for (const key of ['problem','decision','action','effect']) assert.ok(content.includes(project.caseStudy[key]), url + ' ' + key);
-      assert.ok(html.includes('<summary>기술 선택과 이유</summary>') && html.includes('href="#troubleshooting"'), url);
-      if (project.detailGallery?.length) assert.ok(html.includes('href="#gallery"'), url);
+      const visible = html.slice(html.indexOf('id="troubleshooting"'), html.indexOf('<details'));
+      for (const {title, reason} of project.caseStudy.decisions) {
+        assert.ok(visible.includes(title) && visible.includes(reason), '기술 선택 근거가 접혀 있거나 누락됨 ' + url);
+      }
+      assert.ok(html.includes('구현 중 해결한 문제') && html.includes('세부 구현과 적용 범위'), url);
+      assert.equal(header.includes('href="#gallery"'), Boolean(project.detailGallery?.length), url);
+      for (const image of project.detailGallery ?? []) assert.ok(html.includes(image.alt + ' 크게 보기'), image.src);
+      const related = html.match(/<div class="case-related">([\s\S]*?)<\/div>/)?.[1] ?? '';
+      const destinations = [...related.matchAll(/href="([^"]+)"/g)].map(m => m[1]);
+      assert.equal(new Set(destinations).size, 2, url);
+      for (const href of destinations) assert.ok(projects.some(p => p.area === project.area && p.slug !== project.slug && href === prefix + '/projects/fe/' + p.slug), href);
     }
   }
   if (url === '/projects/fe') {
@@ -353,7 +366,7 @@ for (const key of Object.keys(readData('focusSelections'))) {
 }
 for (const item of projects.filter(item => item.spotlight)) {
   if (featured.includes(item.slug)) assert.ok(home.includes(item.spotlight.result));
-  assert.ok(fs.readFileSync(fileFor('/projects/fe/' + item.slug), 'utf8').includes(item.spotlight.result));
+  assert.ok(!fs.readFileSync(fileFor('/projects/fe/' + item.slug), 'utf8').includes('class="case-lead"'), '카드 성과가 별도 제목으로 반복됩니다.');
   assert.ok(fs.readFileSync(fileFor('/projects/fe/' + item.slug), 'utf8').includes('href="#troubleshooting"'));
 }
 console.log('초기 HTML ' + paths.length + '개, 내부 링크 ' + checked + '개 검증 통과 (' + (prefix || '/') + ')');

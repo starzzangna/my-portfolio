@@ -62,17 +62,17 @@ export interface FeProjectItem extends BaseProjectItem {
   impact?: { value: string; label: string };
   spotlight?: ProjectHighlight & { preview: string };
   serviceCase?: ProjectHighlight;
+  area: 'platform' | 'commerce' | 'publishing';
   caseStudy: {
     problem: string;
     decision: string;
     action: string;
-    choice: string[];
-    choiceReasons: string[];
+    decisions: { title: string; reason: string }[];
     implementation: string[];
     results: string[];
     effect: string;
   };
-  teamSize: string;
+  collaboration?: string;
   scope: string;
   cardDecision: string;
   troubleshooting: TroubleshootingItem[];

@@ -10,7 +10,9 @@ const featuredSlugs = readData('featuredFeProjectSlugs');
 assert.equal(featuredSlugs.length, 6, '홈 FE 대표 프로젝트는 6개여야 합니다.');
 assert.equal(new Set(featuredSlugs).size, 6);
 for (const slug of featuredSlugs) assert.ok(projects.some(project => project.slug === slug), `대표 프로젝트 누락: ${slug}`);
-for (const project of projects) assert.ok(project.teamSize.startsWith('프론트엔드 개발 (본인)'), `담당 역할 표기 불일치: ${project.slug}`);
+const decisionTitles = new Set();
+const areas = Object.keys(readData('workAreas'));
+for (const area of areas) assert.ok(projects.filter(p => p.area === area).length >= 3, area);
 assert.equal(new Set(projects.map(project => project.slug)).size, projects.length, '상세 경로는 중복될 수 없습니다.');
 for (const project of projects) {
   const group = careers[0].responsibilities.find(item => item.title === project.title);
@@ -19,15 +21,22 @@ for (const project of projects) {
     assert.ok(image.alt?.trim(), '갤러리 대체 텍스트 누락 ' + image.src);
     assert.ok(fs.existsSync(path.join(root, 'public', image.src)), '갤러리 파일 누락 ' + image.src);
   }
+  assert.ok(areas.includes(project.area) && careers[0].company.includes(project.company), project.slug);
+  assert.equal(careers[0].responsibilities.filter(g => g.title === project.title).length, 1, project.slug);
+  if (project.collaboration !== undefined) assert.ok(project.collaboration.trim(), project.slug);
   assert.ok(project.scope.trim(), '담당 범위 누락 ' + project.slug);
   const overview = ['problem', 'decision', 'action', 'effect'].map(field => project.caseStudy[field]);
   assert.ok(overview.every(text => typeof text === 'string' && text.trim()), '4단계 요약 누락 ' + project.slug);
   assert.equal(new Set(overview).size, 4, '같은 문장을 다른 단계에 재사용 ' + project.slug);
-  for (const field of ['choice', 'implementation', 'results']) {
+  for (const field of ['decisions', 'implementation', 'results']) {
     assert.ok(project.caseStudy[field].length > 0, '세부 기술 근거 누락 ' + project.slug);
   }
-  assert.equal(project.caseStudy.choiceReasons.length, project.caseStudy.choice.length, `선택 이유 연결 누락: ${project.slug}`);
-  assert.ok(project.caseStudy.choiceReasons.every(reason => reason.trim()), `빈 선택 이유: ${project.slug}`);
+  assert.equal(project.caseStudy.decisions.length, 2, project.slug);
+  for (const { title, reason } of project.caseStudy.decisions) {
+    assert.ok(title.trim() && reason.length > 30 && !overview.includes(reason), '기술 판단 누락 또는 반복 ' + project.slug);
+    assert.ok(!decisionTitles.has(title), '반복 제목 ' + title);
+    decisionTitles.add(title);
+  }
   assert.ok(!project.caseStudy.results.includes(project.caseStudy.effect), '결과·효과의 동일 문장 반복 ' + project.slug);
   if (project.slug !== 'common-ui-design-system') {
     assert.ok(project.caseStudy.implementation.length >= 2, `상세 구현 보강 누락: ${project.slug}`);
@@ -46,7 +55,7 @@ for (const project of projects) {
   assert.ok(!/close|대조하지 못|구분해 기록|\b[A-Z]{2,8}-\d+\b/.test(JSON.stringify(project)), '공개 설명에 내부 검토 문구를 포함하면 안 됩니다.');
   // 전후 원자료가 없는 비율은 실무 요약과 상세에 다시 노출하지 않는다.
   assert.doesNotMatch(JSON.stringify([project, group]), /\d+(?:\.\d+)?%/, project.slug);
-  const publicCopy = [project.summary, project.cardDecision, ...Object.values(project.caseStudy).flat()].join(' ');
+  const publicCopy = [project.summary, project.cardDecision, ...Object.values(project.caseStudy).flat(), ...project.caseStudy.decisions.flatMap(d => [d.title, d.reason])].join(' ');
   assert.ok(!/\b(?:[a-zA-Z][\w-]*[/\\])+[\w.-]+\.(?:js|jsx|ts|tsx|css)\b|[a-z]+(?:[A-Z][a-z]+){2,}\b|템플릿 ID→/.test(publicCopy), `이력서 본문에 코드 식별자 노출: ${project.slug}`);
 }
 // 공개용 경력과 도식에 운영 주기나 인증 세부 정보가 다시 들어오지 않도록 확인한다.
@@ -58,6 +67,9 @@ for (const image of projects.flatMap(project => project.detailGallery ?? [])) {
   }
 }
 const estimate = projects.find(project => project.slug === 'package-estimate-board');
+assert.equal(projects.find(p => p.slug === 'promotion-deployment-platform').collaboration, '백엔드 1명');
+assert.equal(projects.find(p => p.slug === 'hotel-room-review-improvement').collaboration, '기획·개발·QA');
+assert.equal(projects.find(p => p.slug === 'ai-builder').collaboration, undefined);
 assert.match(estimate.caseStudy.action, /본인 확인/);
 assert.equal(fs.readFileSync(path.join(root, 'docs/resume-v2.md'), 'utf8').replace(/\r\n/g, '\n'), resumeMarkdown(careers), '이력서 파일을 다시 생성해야 합니다.');
 function loadTs(relative, imports = {}) {

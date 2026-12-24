@@ -23,7 +23,7 @@ export function FeaturedWork({ publishing }: { publishing: PublishProjectItem[] 
   const impacts = featured.flatMap(({ slug, impact }) => {
     // 디자인 시스템은 설계 과정 링크로 소개하고, 인증 실적은 실제 사례로 연결한다.
     if (isPublishing && slug === 'common-ui-design-system') {
-      return [{ value: '인증 2건', label: '기업·기관 사이트 마크업과 웹 접근성 심사 대응', href: '#accessibility' }];
+      return [{ value: '인증 2건', label: '현대자동차그룹·KISDI 웹 접근성 인증 획득', href: '#accessibility' }];
     }
     return impact ? [{ ...impact, href: `/projects/fe/${slug}` }] : [];
   });
@@ -41,10 +41,10 @@ export function FeaturedWork({ publishing }: { publishing: PublishProjectItem[] 
         <div className="profile-copy">
           <h1>{profile.name} <span>{isPublishing ? '시니어 웹퍼블리셔 · UI 개발자' : profile.role}</span></h1>
           <p className="profile-experience">
-            <span>전체 웹 경력 12년 7개월</span>
-            <span>타이드스퀘어 개발·퍼블리싱 병행 5년 1개월 포함</span>
+            <span>전체 웹 경력 <strong>12년 7개월</strong></span>
+            <span>그중 타이드스퀘어 <strong>5년 1개월</strong> · <span className="inline-block">프론트엔드 개발과 퍼블리싱 병행</span></span>
           </p>
-          <h2><span>담당 범위</span>{selection?.headline ?? '여행 서비스 개발과 제작 자동화'}</h2>
+          <h2>{selection?.headline ?? '여행 서비스 개발과 제작 자동화'}</h2>
           <p>{selection?.intro ?? profile.intro}</p>
           <p className="profile-stack">
             {isPublishing ? 'HTML · SCSS · React · Storybook' : 'React · Next.js · TypeScript'}

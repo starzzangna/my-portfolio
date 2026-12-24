@@ -12,7 +12,7 @@ export function WorkCard({ project, preview = false }: { project: FeProjectItem;
   return (
     <article className="work">
       <div className="work-body">
-        <p className="work-meta">{company === 'Tidesquare' ? '타이드스퀘어' : company} · {period}</p>
+        <p className="work-meta">{company} · {period}</p>
         <h3>
           <DocumentLink href={`/projects/fe/${slug}`}>
             {summary?.name ?? project.title}

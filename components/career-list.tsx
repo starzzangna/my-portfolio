@@ -21,11 +21,38 @@ import {
   parseProjectGroup,
 } from '@/lib/career-parse';
 import type { CareerItem } from '@/lib/types';
-import { feProjects } from '@/lib/site-data';
+import { feProjects, workAreas } from '@/lib/site-data';
+import { usePortfolioFocus } from '@/components/portfolio-focus';
 
-function resolveProjectHref(title: string) {
-  const project = feProjects.find((item) => item.title === title);
-  return project ? `/projects/fe/${project.slug}` : null;
+function WorkIndex({ projects }: { projects: typeof feProjects }) {
+  const focus = usePortfolioFocus();
+  const areas = Object.keys(workAreas) as (keyof typeof workAreas)[];
+  const ordered = focus === 'all' ? areas : [focus, ...areas.filter(area => area !== focus)];
+
+  return (
+    <div className="career-index">
+      {ordered.map(area => {
+        const cases = projects.filter(project => project.area === area);
+        if (!cases.length) return null;
+        return (
+          <section key={area}>
+            <h4>{workAreas[area]} <span>{cases.length}건</span></h4>
+            <ul>
+              {cases.map(project => (
+                <li key={project.slug}>
+                  <DocumentLink href={`/projects/fe/${project.slug}`}>
+                    <span className="tabular-nums">{project.period}</span>
+                    <strong>{project.spotlight?.name ?? project.serviceCase?.name ?? project.title}</strong>
+                    <ArrowUpRight size={17} aria-hidden="true" />
+                  </DocumentLink>
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
+    </div>
+  );
 }
 
 export function CareerList({ items }: { items: CareerItem[] }) {
@@ -50,6 +77,11 @@ export function CareerList({ items }: { items: CareerItem[] }) {
 }
 
 function Company({ item }: { item: CareerItem }) {
+  // 상세 사례가 있는 업무는 목록에서 바로 연결하고, 나머지 경력은 본문을 유지한다.
+  const linked = item.responsibilities.flatMap(group =>
+    feProjects.filter(project => project.title === group.title && item.company.includes(project.company)));
+  const toggleLabel = linked.length ? `실무 사례 ${linked.length}건` : '상세 업무';
+  const remaining = item.responsibilities.filter(group => !linked.some(project => project.title === group.title));
   return (
     <Collapsible className="group/company">
       <div className="company-row">
@@ -61,28 +93,28 @@ function Company({ item }: { item: CareerItem }) {
           <p className="font-semibold text-[var(--accent)]">{item.role}</p>
           <p className="mt-1 text-[0.94rem] leading-relaxed">{item.highlight ?? item.summary}</p>
         </div>
-        <CollapsibleTrigger aria-label={`${item.company} 상세 업무 내역`} className="inline-flex min-h-11 items-center justify-self-end gap-1 rounded-lg border px-3 text-sm font-semibold hover:bg-[var(--surface)]">
-          상세 업무
+        <CollapsibleTrigger aria-label={`${item.company} ${toggleLabel}`} className="inline-flex min-h-11 items-center justify-self-end gap-1 rounded-lg border px-3 text-sm font-semibold hover:bg-[var(--surface)]">
+          {toggleLabel}
           <ChevronDown aria-hidden="true" className="size-4 group-data-[state=open]/company:rotate-180" />
         </CollapsibleTrigger>
       </div>
       <CollapsibleContent>
         <div className="space-y-6 border-t bg-[var(--background)] p-3 sm:p-6">
-          {item.highlight && <p>{item.summary}</p>}
+          {linked.length > 0 && <WorkIndex projects={linked} />}
           {item.skills?.length ? (
             <div className="flex flex-wrap gap-1.5">
               {item.skills.map(skill => <Badge key={skill} className="bg-[var(--surface)] text-[var(--foreground)]">{skill}</Badge>)}
             </div>
           ) : null}
-          {item.responsibilities.length ? (
+          {remaining.length ? (
             <div className="flex items-center gap-2">
               <Briefcase className="size-5 text-[var(--accent)]" />
               <span className="text-sm font-bold uppercase tracking-widest text-[var(--foreground)]">
-                주요 업무
+                {linked.length ? '그 외 담당 업무' : '주요 업무'}
               </span>
             </div>
           ) : null}
-          {item.responsibilities.map((group) => {
+          {remaining.map((group) => {
             if (isServiceGroup(group)) {
               return (
                 <Collapsible
@@ -122,7 +154,6 @@ function Company({ item }: { item: CareerItem }) {
             }
 
             const parsed = parseProjectGroup(group);
-            const projectHref = resolveProjectHref(group.title);
 
             return (
               <section key={group.title} className="space-y-4">
@@ -132,15 +163,6 @@ function Company({ item }: { item: CareerItem }) {
                       <h4 className="text-lg font-bold leading-7 text-[var(--foreground)]">
                         {group.title}
                       </h4>
-                      {projectHref ? (
-                        <DocumentLink
-                          href={projectHref}
-                          aria-label={`${group.title} 관련 프로젝트로 이동`}
-                          className="inline-flex size-6 shrink-0 items-center justify-center self-center rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                        >
-                          <ArrowUpRight className="size-3.5" />
-                        </DocumentLink>
-                      ) : null}
                     </div>
                     {parsed.period ? (
                       <span className="text-sm font-semibold text-[var(--accent)]">
