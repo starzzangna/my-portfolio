@@ -480,6 +480,21 @@ header nav a { font-size: 0.9rem; }
 .case-decisions > div { border-top: 2px solid var(--accent); padding: .85rem .2rem 0; }
 .case-decisions h3 { font-size: 1.07rem; font-weight: 700; }
 .case-decisions p { margin-top: .35rem; }
+.case-scenario {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem .4rem;
+  background: var(--surface);
+  border-radius: .85rem;
+}
+.case-scenario h3 { font-size: 1.07rem; font-weight: 700; margin-bottom: .4rem; }
+.case-scenario dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+  gap: 1.25rem;
+  padding-block: .7rem;
+}
+.case-scenario dl > div + div { border-top: 1px solid var(--border); }
+.case-scenario dt { color: var(--accent); font-weight: 650; }
 .case-related a {
   display: grid;
   align-content: start;
@@ -521,6 +536,8 @@ header nav a { font-size: 0.9rem; }
 .case-gallery [aria-hidden] { color: var(--accent); }
 @media (max-width: 700px) {
   .case-decisions, .case-related { grid-template-columns: 1fr; }
+  .case-scenario { padding-inline: .9rem; }
+  .case-scenario dl > div { grid-template-columns: 1fr; gap: .15rem; }
   .case-nav { column-gap: .8rem; }
   .case-nav svg { display: none; }
   .case-nav a { font-size: .875rem; text-decoration: underline; text-underline-offset: .25rem; }

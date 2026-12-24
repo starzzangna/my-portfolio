@@ -33,12 +33,22 @@ for (const url of paths) {
       assert.ok([project.company, project.period, '프론트엔드 개발', project.scope].every(s => header.includes(s)), '담당 정보 누락 ' + url);
       assert.equal(header.includes('<dt>협업</dt>'), Boolean(project.collaboration), url);
       if (project.collaboration) assert.ok(header.includes(project.collaboration), url);
+      if (project.jointTask) assert.ok(header.includes(project.jointTask), '협업 범위 누락 ' + url);
       assert.ok(header.includes('href="#troubleshooting"') && header.includes('href="#stack"'), url);
       const content = overview.replace(/<[^>]+>/g, '');
       for (const key of ['problem','decision','action','effect']) assert.ok(content.includes(project.caseStudy[key]), url + ' ' + key);
       const visible = html.slice(html.indexOf('id="troubleshooting"'), html.indexOf('<details'));
       for (const {title, reason} of project.caseStudy.decisions) {
         assert.ok(visible.includes(title) && visible.includes(reason), '기술 선택 근거가 접혀 있거나 누락됨 ' + url);
+      }
+      const { scenario } = project.caseStudy;
+      assert.equal(visible.includes('class="case-scenario"'), Boolean(scenario), url);
+      if (scenario) {
+        assert.ok(visible.includes(`<h3 id="scenario">${scenario.title}</h3>`), url);
+        assert.ok(visible.includes('<dl aria-labelledby="scenario">'), url);
+        for (const {condition, response} of scenario.examples) {
+          assert.ok(visible.includes(`<dt>${condition}</dt><dd>${response}</dd>`), '조건과 실제 동작 연결 누락 ' + url);
+        }
       }
       assert.ok(html.includes('구현 중 해결한 문제') && html.includes('세부 구현과 적용 범위'), url);
       assert.equal(header.includes('href="#gallery"'), Boolean(project.detailGallery?.length), url);

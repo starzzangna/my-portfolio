@@ -87,7 +87,12 @@ export default async function ProjectDetailPage({
         {project.type === 'fe' ? (
           <dl className="case-role">
             <div><dt>담당</dt><dd>{project.scope}</dd></div>
-            {project.collaboration && <div><dt>협업</dt><dd>{project.collaboration}</dd></div>}
+            {project.collaboration && (
+              <div>
+                <dt>협업</dt>
+                <dd>{project.collaboration}{project.jointTask && ` · ${project.jointTask}`}</dd>
+              </div>
+            )}
           </dl>
         ) : (
           <>
@@ -121,6 +126,19 @@ export default async function ProjectDetailPage({
               </div>
             ))}
           </div>
+          {study.scenario && (
+            <div className="case-scenario">
+              <h3 id="scenario">{study.scenario.title}</h3>
+              <dl aria-labelledby="scenario">
+                {study.scenario.examples.map(({ condition, response }) => (
+                  <div key={condition}>
+                    <dt>{condition}</dt>
+                    <dd>{response}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
           <details className="case-extra">
             <summary>구현 중 해결한 문제 {project.troubleshooting.length}건</summary>
             {project.troubleshooting.map(item => (

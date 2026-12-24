@@ -87,6 +87,12 @@
         "expect": "목록 순위가 바뀌어도 같은 프로젝트의 상세 정보가 열린다. 기술 선택 두 건은 펼치기 전에 읽을 수 있고 같은 분야의 다른 사례로 이동할 수 있다.",
         "test": "scripts/verify-links.cjs"
       }, {
+        "id": "case-scenarios",
+        "watch": ["lib/site-data.ts", "app/projects/[type]/[slug]/page.tsx", "app/globals.css"],
+        "action": "배포 관리자, AI Builder, 이메일 제작, 객실 비교, 견적 문의, 공통 UI 상세에서 기술 선택과 이유로 이동한 뒤 320px과 데스크톱에서 비교한다.",
+        "expect": "담당 범위와 협업 기준을 구분한다. 조건별 동작은 펼치기 없이 읽을 수 있고 좁은 화면에서는 조건 바로 아래에 결과가 표시된다.",
+        "test": "scripts/verify-links.cjs"
+      }, {
         "id": "tablet-navigation",
         "watch": ["components/site-header.tsx"],
         "action": "상세 페이지를 768px, 1023px, 1024px에서 열고 헤더를 키보드로 탐색한다.",

@@ -68,11 +68,16 @@ export interface FeProjectItem extends BaseProjectItem {
     decision: string;
     action: string;
     decisions: { title: string; reason: string }[];
+    scenario?: {
+      title: string;
+      examples: { condition: string; response: string }[];
+    };
     implementation: string[];
     results: string[];
     effect: string;
   };
   collaboration?: string;
+  jointTask?: string;
   scope: string;
   cardDecision: string;
   troubleshooting: TroubleshootingItem[];

@@ -38,10 +38,8 @@ for (const project of projects) {
     decisionTitles.add(title);
   }
   assert.ok(!project.caseStudy.results.includes(project.caseStudy.effect), '결과·효과의 동일 문장 반복 ' + project.slug);
-  if (project.slug !== 'common-ui-design-system') {
-    assert.ok(project.caseStudy.implementation.length >= 2, `상세 구현 보강 누락: ${project.slug}`);
-    assert.ok(project.troubleshooting.length > 0, `문제 해결 사례 누락: ${project.slug}`);
-  }
+  assert.ok(project.caseStudy.implementation.length >= 2, `상세 구현 보강 누락: ${project.slug}`);
+  assert.ok(project.troubleshooting.length > 0, `문제 해결 사례 누락: ${project.slug}`);
   project.troubleshooting.forEach(item => assert.ok(item.problem.trim() && item.solution.trim()));
   assert.equal(group.items[0], project.period, '경력과 상세 기간이 일치해야 합니다.');
   // 경력은 요약, 상세는 판단·구현 과정으로 구분하되 동일한 항목 구성을 유지한다.
@@ -67,6 +65,27 @@ for (const image of projects.flatMap(project => project.detailGallery ?? [])) {
   }
 }
 const estimate = projects.find(project => project.slug === 'package-estimate-board');
+// 분야별 대표 목록이 바뀌어도 여섯 실무 사례의 예외 처리와 책임 범위는 유지한다.
+const scenarios = {
+  'promotion-deployment-platform': /수신 재개.*조회.*멈/,
+  'ai-builder': /생성 실패.*템플릿.*백업.*복원/,
+  'figma-email-builder': /플러그인.*링크.*HTML/,
+  'hotel-room-review-improvement': /사진만 누락.*요금.*예약 가능한 객실 없음.*제외/,
+  'package-estimate-board': /같은 탭.*연락처.*입력 오류.*본인 확인/,
+  'common-ui-design-system': /가격만.*배지·평점/,
+};
+for (const [slug, pattern] of Object.entries(scenarios)) {
+  const project = projects.find(item => item.slug === slug);
+  const scenario = project?.caseStudy.scenario;
+  assert.ok(scenario?.title.trim() && scenario.examples.length >= 2, slug);
+  assert.equal(Boolean(project.jointTask?.trim()), Boolean(project.collaboration), slug);
+  const conditions = new Set();
+  for (const { condition, response } of scenario.examples) {
+    assert.ok(condition.trim() && response.trim() && !conditions.has(condition), slug);
+    conditions.add(condition);
+  }
+  assert.match(JSON.stringify(scenario.examples), pattern, slug);
+}
 assert.equal(projects.find(p => p.slug === 'promotion-deployment-platform').collaboration, '백엔드 1명');
 assert.equal(projects.find(p => p.slug === 'hotel-room-review-improvement').collaboration, '기획·개발·QA');
 assert.equal(projects.find(p => p.slug === 'ai-builder').collaboration, undefined);
@@ -220,7 +239,7 @@ for (const key of Object.keys(expectedFeatured)) {
 }
 const emailTool = services[1];
 assert.equal(emailTool.spotlight.name, '이메일 제작 자동화 도구');
-assert.match(emailTool.spotlight.result, /이메일 제작.*반복 업무 단축/);
+assert.match(emailTool.spotlight.result, /이미지 분할·링크 배치 자동화.*검수/);
 const emailCareer = careers[0].responsibilities.find(item => item.title === emailTool.title);
 assert.doesNotMatch(JSON.stringify([emailTool, emailCareer, careers[0].highlight]), /\d+\s*(?:단계|→|->)/, '이메일 제작 단계 수 노출');
 assert.match(projects.find(item => item.slug === 'airline-admin-ui').title, /^항공 서비스 관리자/);
