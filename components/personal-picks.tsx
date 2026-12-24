@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { DocumentLink } from '@/components/document-link';
-import { ActivityMonths } from '@/components/personal-activity';
+import { PersonalActivity } from '@/components/personal-activity';
 import { usePortfolioFocus } from '@/components/portfolio-focus';
 import { withBasePath } from '@/lib/app-path';
 import { personalPicks, personalProjects, returnTarget } from '@/lib/personal-picks';
@@ -38,7 +38,7 @@ export function PersonalPicks() {
     <section id="personal-projects" tabIndex={-1} aria-labelledby="personal-title" data-focus={focus} className="mt-12 sm:mt-16">
       <div className="flex flex-wrap items-center justify-between gap-x-2">
         <h2 id="personal-title">개인 프로젝트</h2>
-        <DocumentLink href="/projects/fe#personal-projects" className="all-projects">
+        <DocumentLink href="/projects/personal" className="all-projects">
           전체 {count}건 보기 <ArrowRight size={16} aria-hidden="true" />
         </DocumentLink>
       </div>
@@ -58,10 +58,7 @@ export function PersonalPicks() {
           );
         })}
       </div>
-      <details id="personal-activity" className="case-extra text-sm">
-        <summary>2026.09~11 개인 개발 활동</summary>
-        <ActivityMonths />
-      </details>
+      <PersonalActivity />
     </section>
   );
 }

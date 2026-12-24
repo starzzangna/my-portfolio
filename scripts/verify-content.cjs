@@ -46,7 +46,7 @@ for (const project of projects) {
   assert.ok(!/close|대조하지 못|구분해 기록|\b[A-Z]{2,8}-\d+\b/.test(JSON.stringify(project)), '공개 설명에 내부 검토 문구를 포함하면 안 됩니다.');
   // 전후 원자료가 없는 비율은 실무 요약과 상세에 다시 노출하지 않는다.
   assert.doesNotMatch(JSON.stringify([project, group]), /\d+(?:\.\d+)?%/, project.slug);
-  const publicCopy = [project.summary, ...Object.values(project.caseStudy).flat()].join(' ');
+  const publicCopy = [project.summary, project.cardDecision, ...Object.values(project.caseStudy).flat()].join(' ');
   assert.ok(!/\b(?:[a-zA-Z][\w-]*[/\\])+[\w.-]+\.(?:js|jsx|ts|tsx|css)\b|[a-z]+(?:[A-Z][a-z]+){2,}\b|템플릿 ID→/.test(publicCopy), `이력서 본문에 코드 식별자 노출: ${project.slug}`);
 }
 // 공개용 경력과 도식에 운영 주기나 인증 세부 정보가 다시 들어오지 않도록 확인한다.
@@ -111,6 +111,13 @@ for (const item of publishing) {
 }
 assert.equal(getProjectDetail('publish', ''), null);
 
+assert.deepEqual(Array.from(publishing.filter(p => p.accessibilityCertified), p => p.title).sort(),
+  ['현대자동차 그룹 글로벌 경영연구소', 'KISDI방송뉴미디어 통계정보시스템'].sort());
+assert.equal(new Set(projects.map(p => p.cardDecision)).size, projects.length);
+for (const item of projects) {
+  assert.ok(item.cardDecision?.length > 20 && item.cardDecision.length < 100, item.slug);
+  assert.ok(item.skills.length >= 3, item.slug);
+}
 const services = featured.slice(3);
 assert.deepEqual(services.map(item => item.slug), ['usj-ai-chatbot-ui', 'figma-email-builder', 'common-ui-design-system']);
 for (const { title, spotlight, serviceCase = spotlight, outcomes } of services) {
@@ -133,9 +140,9 @@ for (const focus of portfolioFocuses) {
   assert.deepEqual(Array.from(personalPicks[focus]), expectedPicks[focus]);
   assert.ok(personalPicks[focus].every(slug => personalProjects[slug]?.every(Boolean)));
   const search = focus === 'all' ? '' : '?focus=' + focus;
-  assert.equal(withFocus('/projects/fe#personal-projects', focus), '/projects/fe' + search + '#personal-projects');
+  assert.equal(withFocus('/projects/personal', focus), '/projects/personal' + search);
   for (const slug of Object.keys(personalProjects)) {
-    const destination = expectedPicks[focus].includes(slug) ? '/' : '/projects/fe';
+    const destination = expectedPicks[focus].includes(slug) ? '/' : '/projects/personal';
     assert.equal(withFocus(returnTarget('/#' + slug, focus), focus), destination + search + '#' + slug);
   }
   assert.equal(returnTarget('/#careers', focus), '/#careers');

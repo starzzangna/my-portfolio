@@ -4,18 +4,8 @@ import { notFound } from 'next/navigation';
 import { DocumentLink } from '@/components/document-link';
 
 import { PublishProjectTabs } from '@/components/publish-project-tabs';
-import { ProjectCard } from '@/components/project-card';
-import { FormaProject } from '@/components/forma-project';
-import { CampaignLabProject } from '@/components/campaign-lab-project';
-import { ReviewDeskProject } from '@/components/reviewdesk-project';
-import { FleetOpsProject } from '@/components/fleetops-project';
-import { ClassFlowProject } from '@/components/classflow-project';
-import { CanvasProject } from '@/components/canvas-project';
-import { CommerceAdminProject } from '@/components/commerce-admin-project';
-import { PersonalActivity } from '@/components/personal-activity';
-import { StayFlowProject } from '@/components/stayflow-project';
-import { GitTrendProject } from '@/components/gittrend-project';
-import { RelayProject } from '@/components/relay-project';
+import { WorkCard } from '@/components/work-card';
+import { LegacyPersonalAnchor } from '@/components/legacy-personal-anchor';
 import { SectionHeading } from '@/components/section-heading';
 import { Button } from '@/components/ui/button';
 import { getProjectsByType } from '@/lib/site-data';
@@ -23,9 +13,9 @@ import type { ProjectType, PublishProjectItem } from '@/lib/types';
 
 const copy = {
   fe: {
-    title: 'FE 프로젝트',
+    title: '프론트엔드 실무 프로젝트',
     description:
-      '구축형 UI 경험을 바탕으로 운영 서비스의 구조 개선, 공통 컴포넌트, API 연동, 업무 자동화까지 확장해 온 프론트엔드 프로젝트입니다. 각 작업에서 맡은 역할과 문제 해결 과정, 운영 성과를 함께 정리했습니다.',
+      '여행 검색·예약부터 프로모션 배포와 제작 자동화까지, 담당 업무와 기술을 선택한 이유를 프로젝트별로 정리했습니다.',
   },
   publish: {
     title: '퍼블리싱 프로젝트',
@@ -73,9 +63,9 @@ export default async function ProjectTypePage({
   const projects = getProjectsByType(type);
 
   return (
-    <section className="section-shell py-12 sm:py-16">
+    <section className="section-shell py-7 sm:py-10">
       <SectionHeading
-        eyebrow={type === 'fe' ? '프론트엔드' : '퍼블리싱'}
+        eyebrow={`실무 · ${projects.length}건`}
         title={copy[type].title}
         description={copy[type].description}
       />
@@ -109,27 +99,13 @@ export default async function ProjectTypePage({
           )}
         </div>
       ) : (
-        <div className="mt-8">
-          <h2 className="text-2xl font-bold">실무 프로젝트</h2>
-          <div className="mt-5 grid gap-6 md:grid-cols-2">
-            {projects.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
-            ))}
+        <section className="work-list mt-7" aria-label="프론트엔드 실무 사례">
+          <LegacyPersonalAnchor />
+          <h2 className="sr-only">실무 사례 목록</h2>
+          <div className="grid gap-5 md:grid-cols-2">
+            {projects.map(project => project.type === 'fe' && <WorkCard key={project.slug} project={project} />)}
           </div>
-          <PersonalActivity />
-          <div className="mt-7 grid gap-6">
-            <ReviewDeskProject />
-            <FleetOpsProject />
-            <CampaignLabProject />
-            <ClassFlowProject />
-            <CanvasProject />
-            <CommerceAdminProject />
-            <StayFlowProject />
-            <FormaProject />
-            <GitTrendProject />
-            <RelayProject />
-          </div>
-        </div>
+        </section>
       )}
     </section>
   );

@@ -29,6 +29,8 @@ const homeLinks = [
 export function SiteHeader() {
   const menuTarget = useRef<string | null>(null);
   const onHome = isAppHomePathname(usePathname());
+  const sectionHref = (target: string) =>
+    !onHome && target === 'personal-projects' ? '/projects/personal' : '/#' + target;
 
   return (
     <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[color:color-mix(in_oklab,var(--background)_82%,transparent)] backdrop-blur-xl">
@@ -44,7 +46,7 @@ export function SiteHeader() {
         <nav className="hidden items-center gap-2 md:flex">
           {homeLinks.map((link) => (
             <Button key={link.target} asChild variant="ghost" size="sm">
-              <DocumentLink href={`/#${link.target}`}>
+              <DocumentLink href={sectionHref(link.target)}>
                 {link.label}
               </DocumentLink>
             </Button>
@@ -105,7 +107,7 @@ export function SiteHeader() {
                 {homeLinks.map((link) => (
                   <SheetClose asChild key={link.target}>
                     <DocumentLink
-                      href={`/#${link.target}`}
+                      href={sectionHref(link.target)}
                       onClick={(event) => {
                         if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
                           menuTarget.current = link.target;

@@ -10,17 +10,24 @@ const dir = path.join(root, pages ? 'out' : '.next/server/app');
 const fileFor = url => path.join(dir, pages || url === '/' ? url + '/index.html' : url + '.html');
 const home = fs.readFileSync(fileFor('/'), 'utf8');
 const projects = readData('feProjects');
-const paths = ['/', '/projects', '/projects/fe', '/projects/publish', '/projects/relay', '/projects/gittrend-studio',
+const paths = ['/', '/projects', '/projects/fe', '/projects/publish', '/projects/personal', '/projects/relay', '/projects/gittrend-studio',
   '/projects/forma-ui', '/projects/stayflow', '/projects/canvas-studio', '/projects/classflow', '/projects/campaign-lab', '/projects/fleetops', '/projects/commerce-admin', '/projects/reviewdesk', ...projects.map(item => '/projects/fe/' + item.slug)];
 let checked = 0;
 for (const url of paths) {
   const html = fs.readFileSync(fileFor(url), 'utf8');
-  if (url.startsWith('/projects/') && !['/projects/fe', '/projects/publish'].includes(url)) {
+  const breadcrumb = html.match(/<nav aria-label="현재 위치"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+  assert.equal(Boolean(breadcrumb), url !== '/', '현재 위치 표시 오류 ' + url);
+  if (url.startsWith('/projects/') && !['/projects/fe', '/projects/publish', '/projects/personal'].includes(url)) {
     const overview = html.match(/<dl class="case-overview"[^>]*>([\s\S]*?)<\/dl>/)?.[1];
     assert.ok(overview, '문제 해결 과정 누락 ' + url);
     assert.deepEqual([...overview.matchAll(/<dt>(.*?)<\/dt>/g)].map(x => x[1]), ['문제','판단','구현','성과'], url);
     const project = projects.find(p => '/projects/fe/' + p.slug === url);
-    if (!project) assert.ok(html.includes('개인 프로젝트 · 2026.12 공개 ·'), url + ' 공개 시점 누락');
+    if (!project) {
+      assert.ok(html.includes('개인 프로젝트 · 2026.12 공개 ·'), url + ' 공개 시점 누락');
+      const index = breadcrumb.indexOf('href="' + prefix + '/projects"');
+      const list = breadcrumb.indexOf('href="' + prefix + '/projects/personal#' + url.split('/').pop() + '"');
+      assert.ok(index >= 0 && index < list && list < breadcrumb.indexOf('aria-current="page"'), '개인 프로젝트 경로 순서 오류 ' + url);
+    }
     if (project) {
       assert.ok(html.includes(project.scope) && html.includes(project.teamSize), '담당·협업 누락 ' + url);
       const content = overview.replace(/<[^>]+>/g, '');
@@ -29,16 +36,25 @@ for (const url of paths) {
       if (project.detailGallery?.length) assert.ok(html.includes('href="#gallery"'), url);
     }
   }
-  if (url === '/' || url === '/projects/fe') {
+  if (url === '/projects/fe') {
+    assert.ok(!html.includes('id="personal-activity"') && !html.includes('class="personal-project'));
+    const cards = [...html.matchAll(/<article class="work">([\s\S]*?)<\/article>/g)];
+    assert.equal(cards.length, projects.length);
+    for (const item of projects) {
+      const card = cards.find(m => m[1].includes('href="' + prefix + '/projects/fe/' + item.slug + '"'))?.[1];
+      assert.ok(card, item.slug);
+      verifyWorkCard(card, item, false);
+    }
+  }
+  if (url === '/' || url === '/projects/personal') {
     const activity = html.indexOf('id="personal-activity"');
     const released = html.indexOf('dateTime="2026-12"');
     const visible = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '').replace(/<[^>]+>/g, '');
     assert.equal(visible.match(/2026\.12 공개/g)?.length, 1, url);
-    const work = html.lastIndexOf('href="' + prefix + '/projects/fe/');
-    assert.ok(activity > 0 && released > 0 && work > 0 && work < activity && work < released, url);
+    assert.ok(released > 0 && activity > released, url);
     for (const month of ['09', '10', '11']) {
       const time = html.indexOf('dateTime="2026-' + month + '"');
-      assert.ok(activity < time && (url === '/' ? released < activity : time < released), url + ' 활동 월 누락 ' + month);
+      assert.ok(activity < time, url + ' 활동 월 누락 ' + month);
     }
     if (url === '/') {
       const order = ['profile', 'careers', 'selected-work', 'other-work', 'skills', 'personal-projects', 'personal-activity'];
@@ -59,15 +75,20 @@ for (const url of paths) {
         if (index < 2) assert.ok(careers.includes(item.highlight));
       }
       const picks = html.slice(html.indexOf('id="personal-projects"'), activity);
-      assert.ok(picks.includes('href="' + prefix + '/projects/fe#personal-projects"'));
+      assert.ok(picks.includes('href="' + prefix + '/projects/personal"'));
       assert.deepEqual([...picks.matchAll(/<article id="([^"]+)"/g)].map(match => match[1]),
         ['commerce-admin', 'reviewdesk', 'forma-ui']);
       assert.ok(!html.includes('class="personal-project"'));
     } else {
       assert.equal(html.match(/class="personal-project(?: |")/g)?.length, 10);
       assert.ok(released < html.indexOf('class="personal-project'));
-      for (const path of paths.filter(item => /^\/projects\/[^/]+$/.test(item) && !['/projects/fe', '/projects/publish'].includes(item))) {
-        assert.ok(html.includes('<article id="' + path.split('/').pop() + '"'), path);
+      assert.ok(!html.includes('<article class="work">'));
+      const shortcuts = html.match(/<nav aria-label="개인 프로젝트 바로가기"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+      assert.equal(shortcuts?.match(/<a href="#[^"]+"[^>]*>/g)?.length, 10);
+      for (const path of paths.filter(item => /^\/projects\/[^/]+$/.test(item) && !['/projects/fe', '/projects/publish', '/projects/personal'].includes(item))) {
+        const slug = path.split('/').pop();
+        assert.ok(shortcuts.includes('href="#' + slug + '"'), path);
+        assert.ok(html.includes('<article id="' + slug + '"'), path);
         assert.ok(html.includes('href="' + prefix + path + '"'), path);
       }
     }
@@ -77,7 +98,7 @@ for (const url of paths) {
     const target = 'href="' + prefix + '/projects/' + destination + '"';
     assert.ok(html.match(/<a [^>]*data-portfolio-document[^>]*>/g)?.some(tag => tag.includes(target)), target);
   }
-  if (['/projects/fe', '/projects/commerce-admin'].includes(url)) {
+  if (['/projects/personal', '/projects/commerce-admin'].includes(url)) {
     const detail = url === '/projects/commerce-admin';
     const repo = 'https://github.com/starzzangna/commerce-admin';
     const links = [repo, 'https://starzzangna.github.io/commerce-admin/', prefix + (detail ? '/#commerce-admin' : '/projects/commerce-admin')];
@@ -91,7 +112,6 @@ for (const url of paths) {
       for (const term of ['129,000원', '실패 1건만 재시도', '98.9%']) assert.ok(text.includes(term), term);
     } else {
       assert.equal(html.match(/<article id="commerce-admin"/g)?.length, 1);
-      assert.ok(html.indexOf('id="commerce-admin"') > html.lastIndexOf('href="' + prefix + '/projects/fe/'));
       assert.ok(html.indexOf('id="commerce-admin"') < html.indexOf('id="stayflow"'));
     }
     for (const link of links) assert.ok(html.includes('href="' + link + '"'), url + '에서 Commerce Admin 링크 누락 ' + link);
@@ -101,7 +121,7 @@ for (const url of paths) {
       assert.ok(fs.existsSync(path.join(pages ? dir : path.join(root, 'public'), src)), src);
     }
   }
-  if (['/projects/fe', '/projects/reviewdesk'].includes(url)) {
+  if (['/projects/personal', '/projects/reviewdesk'].includes(url)) {
     const detail = url === '/projects/reviewdesk';
     const repo = 'https://github.com/starzzangna/reviewdesk';
     const links = [repo, 'https://starzzangna.github.io/reviewdesk/', prefix + (detail ? '/#reviewdesk' : '/projects/reviewdesk')];
@@ -112,7 +132,6 @@ for (const url of paths) {
       for (const term of ['평가 27번', '승인 확정', '재검토', '저장에 실패']) assert.ok(html.includes(term), term);
     } else {
       assert.equal(html.match(/<article id="reviewdesk"/g)?.length, 1);
-      assert.ok(html.indexOf('id="reviewdesk"') > html.lastIndexOf('href="' + prefix + '/projects/fe/'));
     }
     const text = html.replace(/<[^>]+>/g, '');
     for (const term of ['모의 장애 150건', '합성 리뷰 30건', '오류 5종', '외부 AI']) assert.ok(text.includes(term), term);
@@ -123,10 +142,10 @@ for (const url of paths) {
       assert.ok(fs.existsSync(path.join(pages ? dir : path.join(root, 'public'), src)), src);
     }
   }
-  if (['/projects/fe', '/projects/fleetops'].includes(url)) {
+  if (['/projects/personal', '/projects/fleetops'].includes(url)) {
     const detail = url === '/projects/fleetops';
     const repo = 'https://github.com/starzzangna/fleetops';
-    const links = [repo, 'https://fleetops-starzzangna.onrender.com/', prefix + (detail ? '/projects/fe#fleetops' : '/projects/fleetops')];
+    const links = [repo, 'https://fleetops-starzzangna.onrender.com/', prefix + (detail ? '/projects/personal#fleetops' : '/projects/fleetops')];
     if (detail) {
       for (const file of ['docs/sql-results.json', 'scripts/bench.ts', 'server/store.ts', 'shared/stream.ts', 'tests/live.spec.ts']) {
         links.push(repo + '/blob/ccf3493cc90f6587dcd1ad30b224e7f58b51d9e6/' + file);
@@ -134,7 +153,6 @@ for (const url of paths) {
       for (const term of ['4.6138ms', '0.0191ms', '36건', '409', '#1310']) assert.ok(html.includes(term), term);
     } else {
       assert.equal(html.match(/<article id="fleetops"/g)?.length, 1);
-      assert.ok(html.indexOf('id="fleetops"') > html.lastIndexOf('href="' + prefix + '/projects/fe/'));
     }
     for (const term of ['3.7393ms', '0.0179ms', '로컬 메모리 SQLite', 'WebSocket', '51회']) assert.ok(html.includes(term), term);
     for (const link of links) assert.ok(html.includes('href="' + link + '"'), url + '에서 FleetOps 링크 누락 ' + link);
@@ -144,10 +162,10 @@ for (const url of paths) {
       assert.ok(fs.existsSync(path.join(pages ? dir : path.join(root, 'public'), src)), src);
     }
   }
-  if (['/projects/fe', '/projects/campaign-lab'].includes(url)) {
+  if (['/projects/personal', '/projects/campaign-lab'].includes(url)) {
     const repo = 'https://github.com/starzzangna/campaign-lab';
     const detail = url === '/projects/campaign-lab';
-    const links = [repo, 'https://starzzangna.github.io/campaign-lab/', prefix + (detail ? '/projects/fe#campaign-lab' : '/projects/campaign-lab')];
+    const links = [repo, 'https://starzzangna.github.io/campaign-lab/', prefix + (detail ? '/projects/personal#campaign-lab' : '/projects/campaign-lab')];
     if (detail) {
       for (const file of ['docs/measurements.json', 'scripts/measure.mjs', 'src/components/Campaign.vue', 'src/campaign.css', 'tests/editor.spec.ts']) {
         links.push(repo + '/blob/555063dcd8e7989d97586dd6ea0d0ac0a28cba43/' + file);
@@ -155,7 +173,6 @@ for (const url of paths) {
       for (const text of ['570,870', '79,300', '2,348', '1,380', 'Morrow', 'Nuage', '620px']) assert.ok(html.includes(text), text);
     } else {
       assert.equal(html.match(/<article id="campaign-lab"/g)?.length, 1);
-      assert.ok(html.indexOf('id="campaign-lab"') > html.lastIndexOf('href="' + prefix + '/projects/fe/'));
     }
     for (const text of ['86.1%', '41.2%', 'Vue 3', '로컬', '4Mbps']) assert.ok(html.includes(text), text);
     for (const link of links) assert.ok(html.includes('href="' + link + '"'), url + '에서 Campaign Lab 링크 누락 ' + link);
@@ -167,10 +184,10 @@ for (const url of paths) {
       }
     }
   }
-  if (['/projects/fe', '/projects/classflow'].includes(url)) {
+  if (['/projects/personal', '/projects/classflow'].includes(url)) {
     const repo = 'https://github.com/starzzangna/classflow';
     const detail = url === '/projects/classflow';
-    const links = [repo, 'https://classflow.starzzangna.chatgpt.site/', prefix + (detail ? '/projects/fe#classflow' : '/projects/classflow')];
+    const links = [repo, 'https://classflow.starzzangna.chatgpt.site/', prefix + (detail ? '/projects/personal#classflow' : '/projects/classflow')];
     if (detail) {
       for (const file of ['src/media.ts', 'src/useClass.ts', 'shared/room.ts', 'tests/recovery.spec.ts', 'tests/class.spec.ts']) {
         links.push(repo + '/blob/e0160ae6cb5c9cbf6043010ea682a91a07a9afaf/' + file);
@@ -178,7 +195,6 @@ for (const url of paths) {
       for (const term of ['16,380', '2,940', 'replaceTrack', '출석', 'D1']) assert.ok(html.includes(term), term);
     } else {
       assert.equal(html.match(/<article id="classflow"/g)?.length, 1);
-      assert.ok(html.indexOf('id="classflow"') > html.lastIndexOf('href="' + prefix + '/projects/fe/'));
     }
     for (const term of ['82.1%', '로컬', '30회', 'WebRTC', '복귀 키']) assert.ok(html.includes(term), term);
     for (const link of links) assert.ok(html.includes('href="' + link + '"'), url + '에서 ClassFlow 링크 누락 ' + link);
@@ -188,12 +204,12 @@ for (const url of paths) {
       assert.ok(fs.existsSync(path.join(pages ? dir : path.join(root, 'public'), src)), src);
     }
   }
-  if (['/projects/fe', '/projects/canvas-studio'].includes(url)) {
+  if (['/projects/personal', '/projects/canvas-studio'].includes(url)) {
     const repo = 'https://github.com/starzzangna/canvas-studio';
     const links = [repo, 'https://starzzangna.github.io/canvas-studio/'];
     const files = ['edited.webp'];
     if (url === '/projects/canvas-studio') {
-      links.push(prefix + '/projects/fe#canvas-studio', prefix + '/projects/forma-ui', repo + '/actions/runs/50275595370');
+      links.push(prefix + '/projects/personal#canvas-studio', prefix + '/projects/forma-ui', repo + '/actions/runs/50275595370');
       files.push('conflict.webp', 'layers.webp', 'export.webp');
       for (const proof of ['60건', '1단계', '22건 통과', '위반 0건', 'IndexedDB', '9종']) assert.ok(html.includes(proof), proof);
     } else {
@@ -207,7 +223,7 @@ for (const url of paths) {
       assert.ok(fs.existsSync(path.join(pages ? dir : path.join(root, 'public'), src)), src);
     }
   }
-  if (['/projects/fe', '/projects/stayflow'].includes(url)) {
+  if (['/projects/personal', '/projects/stayflow'].includes(url)) {
     const repo = 'https://github.com/starzzangna/stayflow';
     const links = [repo, 'https://starzzangna.github.io/stayflow/'];
     const files = ['desktop.webp'];
@@ -229,7 +245,7 @@ for (const url of paths) {
       assert.ok(fs.existsSync(path.join(pages ? dir : path.join(root, 'public'), src)), src);
     }
   }
-  if (['/projects/fe', '/projects/forma-ui'].includes(url)) {
+  if (['/projects/personal', '/projects/forma-ui'].includes(url)) {
     const repo = 'https://github.com/starzzangna/forma-ui';
     const demo = 'https://starzzangna.github.io/forma-ui/';
     const links = [repo, demo, demo + 'storybook/index.html'];
@@ -249,7 +265,7 @@ for (const url of paths) {
     }
   }
   const detail = '/projects/gittrend-studio';
-  if (['/projects/fe', detail].includes(url)) {
+  if (['/projects/personal', detail].includes(url)) {
     const repo = 'https://github.com/starzzangna/gittrend-studio';
     const demo = 'https://starzzangna.github.io/gittrend-studio/';
     const links = [repo, demo, 'https://starzzangna.github.io/starzzangna/gittrend-studio/'];
@@ -272,7 +288,7 @@ for (const url of paths) {
       assert.ok(fs.existsSync(path.join(pages ? dir : path.join(root, 'public'), src)), src + ' 누락');
     }
   }
-  if (['/projects/fe', '/projects/relay'].includes(url)) {
+  if (['/projects/personal', '/projects/relay'].includes(url)) {
     const repo = 'https://github.com/starzzangna/relay-deploy-monitor';
     const links = [repo, 'https://relay-deploy-monitor.starzzangna.chatgpt.site/', 'https://starzzangna.github.io/starzzangna/relay/'];
     if (url === '/projects/relay') {
@@ -303,25 +319,34 @@ for (const url of paths) {
     checked++;
   }
 }
-assert.ok(!home.includes('aria-label="Breadcrumb"'), '홈에 불필요한 경로가 노출됩니다.');
-// 성과 링크만 있고 카드가 빠진 경우도 잡도록 두 섹션의 실제 카드 순서와 내용을 대조한다.
-const cards = [...home.matchAll(/<article\b[^>]*class="work\b([^"]*)"[^>]*>([\s\S]*?)<\/article>/g)];
+// 담당과 판단, 성과를 시각 자료보다 먼저 읽을 수 있어야 한다.
+function verifyWorkCard(html, item, preview) {
+  const summary = item.spotlight ?? item.serviceCase;
+  const parts = [item.period, summary?.name ?? item.title, '<dt>담당</dt>', item.scope,
+    '<dt>기술적 판단</dt>', item.cardDecision, '<dt>성과</dt>', summary?.result ?? item.caseStudy.effect,
+    'aria-label="사용 기술"'];
+  let last = -1;
+  for (const text of parts) {
+    const pos = html.indexOf(text, last + 1);
+    assert.ok(pos > last, item.slug + ' 카드 순서 또는 내용 오류 ' + text);
+    last = pos;
+  }
+  assert.equal(html.match(/<li>/g)?.length, Math.min(4, item.skills.length), item.slug);
+  assert.equal(html.includes('<img '), preview, item.slug);
+  if (preview) {
+    const image = prefix + item.spotlight.preview;
+    assert.ok(html.indexOf('<img ') > last, item.slug);
+    assert.ok(html.includes('src="' + image + '"') || html.includes('url=' + encodeURIComponent(image)), item.slug + ' 미리보기 경로 오류');
+    assert.ok(fs.existsSync(path.join(pages ? dir : path.join(root, 'public'), item.spotlight.preview)), item.slug);
+  }
+}
+const cards = [...home.matchAll(/<article class="work">([\s\S]*?)<\/article>/g)];
 const featured = readData('featuredFeProjectSlugs');
 assert.equal(cards.length, featured.length);
 featured.forEach((slug, index) => {
-  const [, classes, html] = cards[index];
-  const { period, serviceCase, spotlight, scope } = projects.find(item => item.slug === slug);
-  const summary = index < 3 ? spotlight : serviceCase ?? spotlight;
-  assert.equal(classes.includes('service-case'), index >= 3, slug);
+  const html = cards[index][1];
   assert.ok(html.includes('href="' + prefix + '/projects/fe/' + slug + '"'), slug);
-  for (const text of [period, scope, summary.name, summary.result, summary.problem, summary.solution]) {
-    assert.ok(html.includes(text), slug + ' 카드 내용 누락');
-  }
-  if (index < 3) {
-    const image = prefix + spotlight.preview;
-    assert.ok(html.includes('src="' + image + '"') || html.includes('url=' + encodeURIComponent(image)), slug + ' 미리보기 경로 오류');
-    assert.ok(fs.existsSync(path.join(pages ? dir : path.join(root, 'public'), spotlight.preview)), slug + ' 이미지 누락');
-  }
+  verifyWorkCard(html, projects.find(item => item.slug === slug), index < 3);
 });
 for (const key of Object.keys(readData('focusSelections'))) {
   assert.ok(home.includes('href="' + prefix + '/?focus=' + key + '"'));

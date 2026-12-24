@@ -126,7 +126,7 @@ export default function GitTrendPage() {
         <a className="all-projects mt-2" href={studio.run}>수집부터 배포까지 실행 기록 <ArrowUpRight size={16} aria-hidden="true" /></a>
       </section>
       <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
-        <DocumentLink href="/projects/fe" className="all-projects">FE 프로젝트 목록</DocumentLink>
+        <DocumentLink href="/projects/personal#gittrend-studio" className="all-projects">개인 프로젝트 목록</DocumentLink>
         <PersonalLinks project={studio} />
       </div>
     </article>

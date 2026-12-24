@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import { WorkCard } from '@/components/work-card';
 import { ArrowUpRight, ArrowRight } from 'lucide-react';
 
 import { CareerList } from '@/components/career-list';
@@ -87,27 +87,7 @@ export function FeaturedWork({ publishing }: { publishing: PublishProjectItem[] 
           </DocumentLink>
         </div>
         <div className="work-grid">
-          {featured.map(({ slug, spotlight, period, scope }) => spotlight && (
-            <article key={slug} className="work">
-              <div className="work-preview">
-                <Image src={withBasePath(spotlight.preview)} alt="" fill
-                  sizes="(max-width: 760px) 95vw, (max-width: 1280px) 32vw, 386px"
-                  className={spotlight.preview.endsWith('.svg') ? 'object-contain' : 'object-cover object-top'} />
-              </div>
-              <div className="work-body">
-                <p className="text-xs tabular-nums text-[var(--muted-foreground)]">타이드스퀘어 · {period}</p>
-                <h3>
-                  <DocumentLink href={`/projects/fe/${slug}`}>
-                    {spotlight.name}
-                    <ArrowUpRight aria-hidden="true" size={21} />
-                  </DocumentLink>
-                </h3>
-                <p className="work-result"><span className="sr-only">성과 </span>{spotlight.result}</p>
-                <p className="work-scope"><strong>담당</strong> {scope}</p>
-                <p className="work-story">{spotlight.problem} {spotlight.solution}</p>
-              </div>
-            </article>
-          ))}
+          {featured.map(project => <WorkCard key={project.slug} project={project} preview />)}
         </div>
       </section>
 

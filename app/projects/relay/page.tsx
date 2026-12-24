@@ -108,7 +108,7 @@ export default function RelayPage() {
         <a className="all-projects mt-2" href={relay.benchmark}>회차별 측정 원본 보기</a>
       </section>
       <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
-        <DocumentLink href="/projects/fe" className="all-projects">FE 프로젝트 목록</DocumentLink>
+        <DocumentLink href="/projects/personal#relay" className="all-projects">개인 프로젝트 목록</DocumentLink>
         <PersonalLinks project={relay} />
       </div>
     </article>

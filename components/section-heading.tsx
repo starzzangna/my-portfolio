@@ -9,10 +9,11 @@ export function SectionHeading({
 }) {
   return (
     <div>
-      <h2 className="text-sm font-semibold uppercase tracking-[0.28em] text-[var(--accent)]">
+      <p className="text-sm font-semibold text-[var(--accent)]">
         {eyebrow}
-      </h2>
-      <p className="mt-4 text-sm md:text-base leading-7 text-[var(--muted-foreground)] sm:text-lg">
+      </p>
+      <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-4xl">{title}</h1>
+      <p className="mt-3 max-w-3xl break-keep leading-7 text-[var(--muted-foreground)]">
         {description}
       </p>
     </div>

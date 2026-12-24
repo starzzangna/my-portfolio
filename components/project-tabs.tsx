@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
+import { WorkCard } from "@/components/work-card";
 import { useState } from "react";
 
 import { DocumentLink } from "@/components/document-link";
@@ -41,35 +41,8 @@ export function ProjectTabs({
         </Button>
       </div>
       <TabsContent value="fe" className="mt-5">
-        <div className="grid gap-5 lg:grid-cols-3">
-          {feProjects.map(({ slug, title, company, period, skills, scope, spotlight, serviceCase = spotlight }) => serviceCase && (
-            <article key={slug} className="work work-body service-case">
-              <div className="flex flex-wrap items-center justify-between gap-1 text-xs font-medium text-[var(--muted-foreground)]">
-                <span>{company}</span>
-                <span className="tabular-nums">{period}</span>
-              </div>
-              <h3>
-                <DocumentLink href={`/projects/fe/${slug}`} aria-label={`${title} 상세 보기`}>
-                  {serviceCase.name}
-                  <ArrowUpRight aria-hidden="true" className="shrink-0" size={20} />
-                </DocumentLink>
-              </h3>
-              <p className="work-result"><span className="sr-only">성과 </span>{serviceCase.result}</p>
-              <dl className="my-4 grid grid-cols-[auto_1fr] gap-x-3 gap-y-3 border-t border-[var(--border)] pt-4 text-[0.92rem]">
-                <dt className="font-semibold">담당</dt>
-                <dd>{scope}</dd>
-                <dt className="font-semibold">문제</dt>
-                <dd className="text-[var(--muted-foreground)]">{serviceCase.problem}</dd>
-                <dt className="font-semibold">해결</dt>
-                <dd>{serviceCase.solution}</dd>
-              </dl>
-              <ul className="mt-auto flex flex-wrap gap-1.5" aria-label="사용 기술">
-                {skills.slice(0, 4).map(skill => (
-                  <li key={skill} className="rounded-md bg-[var(--surface)] px-2 py-1 text-xs text-[var(--muted-foreground)]">{skill}</li>
-                ))}
-              </ul>
-            </article>
-          ))}
+        <div className="work-grid">
+          {feProjects.map(project => <WorkCard key={project.slug} project={project} />)}
         </div>
       </TabsContent>
       <TabsContent value="publish">
@@ -80,7 +53,7 @@ export function ProjectTabs({
             ))
           ) : (
             <div className="rounded-[10px] border border-dashed border-[var(--border)] p-8 text-sm text-[var(--muted-foreground)]">
-              Publish 데이터 연결이 잠시 지연되고 있습니다. 잠시 후 다시 시도해 주세요.
+              아직 등록된 퍼블리싱 프로젝트가 없습니다.
             </div>
           )}
         </div>

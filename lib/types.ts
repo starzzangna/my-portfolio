@@ -74,6 +74,7 @@ export interface FeProjectItem extends BaseProjectItem {
   };
   teamSize: string;
   scope: string;
+  cardDecision: string;
   troubleshooting: TroubleshootingItem[];
   outcomes: string[];
   /** 상세 페이지 썸네일·라이트박스 갤러리 (선택) */
@@ -86,6 +87,7 @@ export interface FeProjectItem extends BaseProjectItem {
 export interface PublishProjectItem extends BaseProjectItem {
   type: 'publish';
   contribution: string;
+  accessibilityCertified: boolean;
   externalUrl?: string;
   dateLabel: string;
 }

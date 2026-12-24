@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 
 import { DocumentLink } from '@/components/document-link';
 import { stripPublicBasePath } from '@/lib/app-path';
+import { personalProjects } from '@/lib/personal-picks';
 
 const segmentLabels: Record<string, string> = {
   evidence: '검증 근거',
@@ -14,6 +15,7 @@ const segmentLabels: Record<string, string> = {
   folio: 'Folio',
   dadum: '다듬',
   projects: '프로젝트',
+  personal: '개인 프로젝트',
   'campaign-lab': 'Campaign Lab',
   'commerce-admin': 'Commerce Admin',
   reviewdesk: 'ReviewDesk',
@@ -55,17 +57,25 @@ export function SiteBreadcrumb() {
     };
   });
 
+  if (segments.length === 2 && Object.hasOwn(personalProjects, segments[1])) {
+    items.splice(1, 0, {
+      href: `/projects/personal#${segments[1]}`,
+      label: segmentLabels.personal,
+      isLast: false,
+    });
+  }
+
   return (
     <div className="section-shell pt-5 sm:pt-6">
       <nav
-        aria-label="Breadcrumb"
+        aria-label="현재 위치"
         className="rounded-[10px] border border-[var(--border)] bg-[var(--card)] px-4 py-3 shadow-[0_12px_24px_rgba(36,48,68,0.04)]"
       >
         <ol className="flex flex-wrap items-center gap-1 text-xs sm:gap-2 sm:text-sm">
           <li className="flex items-center gap-1 sm:gap-2">
             <DocumentLink
               href="/"
-              className="inline-flex items-center gap-2 text-[var(--muted-foreground)] transition hover:text-[var(--foreground)]"
+              className="inline-flex min-h-8 items-center gap-2 text-[var(--muted-foreground)] transition hover:text-[var(--foreground)]"
             >
               <Home className="size-4" />
               <span>홈</span>
@@ -79,7 +89,7 @@ export function SiteBreadcrumb() {
               ) : (
                 <DocumentLink
                   href={item.href}
-                  className="text-[var(--muted-foreground)] transition hover:text-[var(--foreground)]"
+                  className="inline-flex min-h-8 items-center text-[var(--muted-foreground)] transition hover:text-[var(--foreground)]"
                 >
                   {item.label}
                 </DocumentLink>

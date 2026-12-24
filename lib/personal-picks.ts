@@ -26,6 +26,6 @@ export function returnTarget(href: string, focus: PortfolioFocus) {
   if (!href.startsWith('/#')) return href;
   const id = href.slice(2);
   return Object.hasOwn(personalProjects, id) && !personalPicks[focus].some(slug => slug === id)
-    ? '/projects/fe#' + id
+    ? '/projects/personal#' + id
     : href;
 }

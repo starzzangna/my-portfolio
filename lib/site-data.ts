@@ -414,6 +414,7 @@ export const feProjects: FeProjectItem[] = [
   {
     "type": "fe",
     "slug": "promotion-deployment-platform",
+    "cardDecision": "연결이 끊겨도 진행 기록을 이어 볼 수 있도록 재연결 시 누락된 로그를 채우고 중복을 제거했습니다.",
     "impact": { "value": "2개 브랜드", "label": "투어비스·프리비아 검수와 게시 통합" },
     "spotlight": {
       "name": "프로모션 배포 관리자",
@@ -536,6 +537,7 @@ export const feProjects: FeProjectItem[] = [
   {
     "type": "fe",
     "slug": "ai-builder",
+    "cardDecision": "미리보기만으로는 코드 변경 범위를 알기 어려워 초안 생성과 적용을 나누고, 적용 전에 코드 차이와 빌드 결과를 보여 줬습니다.",
     "impact": { "value": "빌드 검증", "label": "초안을 적용하기 전에 오류 확인" },
     "spotlight": {
       "name": "AI Builder",
@@ -616,6 +618,7 @@ export const feProjects: FeProjectItem[] = [
   {
     "type": "fe",
     "slug": "marketing-v0-seo-routing",
+    "cardDecision": "브랜드별 디자인을 유지하면서 반복 수정을 줄이기 위해 상품 카드와 배너를 공통화하고 캠페인 문구를 검색 정보에도 연결했습니다.",
     "company": "Tidesquare",
     "title": "멀티브랜드 프로모션 통합 — SEO·콘텐츠 운영 개선",
     "summary": "브랜드별 프로모션 화면을 통합하고 상품 정보와 검색 결과를 일관되게 관리할 수 있도록 개선했습니다.",
@@ -668,6 +671,7 @@ export const feProjects: FeProjectItem[] = [
   {
     "type": "fe",
     "slug": "figma-email-builder",
+    "cardDecision": "메일 앱마다 지원하는 레이아웃이 달라 Figma에서 추출한 이미지와 링크를 HTML 테이블로 조합했습니다.",
     "impact": { "value": "이메일 자동화", "label": "이미지 분할과 링크 배치에 드는 반복 작업 단축" },
     "spotlight": {
       "name": "이메일 제작 자동화 도구",
@@ -757,6 +761,7 @@ export const feProjects: FeProjectItem[] = [
   {
     "type": "fe",
     "slug": "package-estimate-board",
+    "cardDecision": "작성 중 이탈해도 여행 조건을 복원하고, 답변은 본인 확인을 거쳐야 볼 수 있도록 신청과 조회 절차를 나눴습니다.",
     "impact": { "value": "비회원", "label": "가입 없이 견적 접수와 답변 조회" },
     "spotlight": {
       "name": "맞춤여행 견적 문의",
@@ -827,6 +832,7 @@ export const feProjects: FeProjectItem[] = [
   {
     "type": "fe",
     "slug": "usj-ai-chatbot-ui",
+    "cardDecision": "자주 묻는 질문의 대기 시간을 줄이기 위해 FAQ를 먼저 대조하고 그 외 답변은 SSE로 도착한 문장부터 표시했습니다.",
     "impact": { "value": "상품 상담", "label": "페이지 이동 없이 티켓별 입장 조건 확인" },
     "spotlight": {
       "preview": "/images/chatbot/chatbot-1.png",
@@ -897,6 +903,7 @@ export const feProjects: FeProjectItem[] = [
   {
     "type": "fe",
     "slug": "marketing-proxy-seo",
+    "cardDecision": "이미 공유된 링크가 끊기지 않도록 기존 경로를 유지하고 제목과 공유 이미지만 캠페인별로 설정했습니다.",
     "company": "Tidesquare",
     "title": "마케팅 페이지 연동 및 공통 SEO 설정",
     "summary": "브랜드별 캠페인 페이지를 연결하고 검색과 공유 화면에 표시되는 정보를 일관되게 정리했습니다.",
@@ -945,6 +952,7 @@ export const feProjects: FeProjectItem[] = [
   {
     "type": "fe",
     "slug": "zendesk-request-integration",
+    "cardDecision": "기존 상담 채널을 유지하면서 예약한 상품에 맞는 문의 화면이 열리도록 Zendesk에 예약 조회 API를 연결했습니다.",
     "company": "Tidesquare",
     "title": "투어비스 고객센터 (Zendesk Guide) — API 연동 및 챗봇/셀프서비스 고도화",
     "summary": "예약 확인에서 문의·자가 처리·상담으로 이어지는 투어비스 고객센터 이용 흐름을 개선한 프로젝트입니다.",
@@ -996,6 +1004,7 @@ export const feProjects: FeProjectItem[] = [
   {
     "type": "fe",
     "slug": "daum-page-build",
+    "cardDecision": "상품 순서가 바뀔 때마다 배포하는 일을 줄이려고 배너와 상품 카드를 CMS에서 조합할 수 있는 단위로 나눴습니다.",
     "serviceCase": {
       "name": "다음 쇼핑 제휴 랜딩",
       "result": "CMS에서 재배포 없이 상품 구성 변경",
@@ -1053,6 +1062,7 @@ export const feProjects: FeProjectItem[] = [
   {
     "type": "fe",
     "slug": "airline-admin-ui",
+    "cardDecision": "다른 업무 화면에 영향을 주지 않도록 기기 판별 조건을 고치고 CSS Modules로 스타일 적용 범위를 좁혔습니다.",
     "company": "Tidesquare",
     "title": "항공 서비스 관리자 — PC·모바일 레이아웃 개선",
     "summary": "항공 서비스 관리자의 기존 기능을 유지하면서 PC와 모바일의 화면 배치를 개선했습니다.",
@@ -1098,6 +1108,7 @@ export const feProjects: FeProjectItem[] = [
   {
     "type": "fe",
     "slug": "tourvis-mypage-renewal",
+    "cardDecision": "쿠폰함과 결제 화면의 혜택 안내가 달라지지 않도록 잔여 수량과 마감 배지의 표시 규칙을 공유했습니다.",
     "serviceCase": {
       "name": "투어비스 마이페이지",
       "result": "PC와 모바일 쿠폰함을 반응형 화면으로 통합",
@@ -1158,6 +1169,7 @@ export const feProjects: FeProjectItem[] = [
   {
     "type": "fe",
     "slug": "tourvis-common-rerenewal",
+    "cardDecision": "상품군마다 메뉴 깊이가 달라 CMS 데이터는 공유하고, 화면에 맞춰 드롭다운과 다단 메뉴를 구분했습니다.",
     "impact": { "value": "위젯 1개", "label": "서비스별 PC·모바일 메뉴 통합" },
     "detailGalleryHeading": "공통 내비게이션 구조도",
     "detailGallery": [
@@ -1224,6 +1236,7 @@ export const feProjects: FeProjectItem[] = [
   {
     "type": "fe",
     "slug": "common-ui-design-system",
+    "cardDecision": "실제 데이터에서 보기 드문 가격·배지·평점 조합까지 검수하도록 카드 상태를 Storybook에서 재현했습니다.",
     "impact": { "value": "Storybook", "label": "디자인·개발 공동 검수" },
     "detailGalleryHeading": "상품 카드 조합 예시",
     "detailGallery": [
@@ -1287,6 +1300,7 @@ export const feProjects: FeProjectItem[] = [
   {
     "type": "fe",
     "slug": "tourvis-hotel-main-ui",
+    "cardDecision": "캠페인마다 바뀌는 배너와 상품 목록을 검색·메뉴에서 분리하고 CMS 설정에 따라 조립했습니다.",
     "company": "Tidesquare",
     "title": "투어비스 호텔 메인 UI 리뉴얼",
     "summary": "호텔 메인을 공통 전시 섹션과 공유 UI로 재구성하고 PC·모바일 탐색과 캠페인 표시를 연결한 프로젝트입니다.",
@@ -1342,6 +1356,7 @@ export const feProjects: FeProjectItem[] = [
   {
     "type": "fe",
     "slug": "publishing-team-gulp-automation",
+    "cardDecision": "복사한 코드에서 수정이 빠지는 문제를 막기 위해 헤더와 푸터를 한 곳에서 관리하고 빌드할 때 각 페이지에 삽입했습니다.",
     "serviceCase": {
       "name": "투어비스 Publish — Gulp 빌드 환경 도입",
       "result": "호텔·항공·패키지의 공통 마크업과 빌드 절차 통일",
@@ -1399,6 +1414,7 @@ export const feProjects: FeProjectItem[] = [
   {
     "type": "fe",
     "slug": "hotel-room-review-improvement",
+    "cardDecision": "사진이 없어도 판매 가능한 요금은 남기고, 예약할 객실이 하나도 없는 그룹만 목록에서 제외했습니다.",
     "impact": { "value": "객실 비교", "label": "사진이 빠져도 예약 가능한 요금 유지" },
     "spotlight": {
       "name": "프리비아 호텔 객실 비교",
@@ -1520,6 +1536,7 @@ function mapPublishRow(row: PublishRow): PublishProjectItem {
       .map((item) => item.trim())
       .filter(Boolean),
     image: `/images/portpolio/${row.Image}.jpg`,
+    accessibilityCertified: row.Image === 'kari' || row.Image === 'kisdi',
     contribution: row.Percent ? `${row.Percent}%` : 'N/A',
     externalUrl: row.Link || undefined,
     dateLabel: normalizedPeriod,
