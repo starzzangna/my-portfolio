@@ -87,6 +87,11 @@
         "expect": "목록 순위가 바뀌어도 같은 프로젝트의 상세 정보가 열린다. 기술 선택 두 건은 펼치기 전에 읽을 수 있고 같은 분야의 다른 사례로 이동할 수 있다.",
         "test": "scripts/verify-links.cjs"
       }, {
+        "id": "tablet-navigation",
+        "watch": ["components/site-header.tsx"],
+        "action": "상세 페이지를 768px, 1023px, 1024px에서 열고 헤더를 키보드로 탐색한다.",
+        "expect": "1024px 미만은 메뉴 열기 버튼으로 탐색한다. 1024px부터는 링크와 이름이 한 줄로 보이며 가로 넘침이 없다."
+      }, {
         "id": "gallery-keyboard",
         "watch": ["components/project-detail-gallery.tsx", "app/globals.css"],
         "action": "배포 관리자 상세에서 화면 자료로 이동한다. Tab으로 세 번째 자료를 골라 Enter로 열고 방향키로 넘긴 다음 Esc를 누른다.",

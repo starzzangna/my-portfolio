@@ -37,13 +37,13 @@ export function SiteHeader() {
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:px-6 lg:px-8">
         <div className="flex min-w-0 items-center gap-4">
           <DocumentLink href="/" className="flex min-w-0">
-            <p className="min-w-0 text-sm font-bold uppercase tracking-[0.16em] text-[var(--foreground)] line-clamp-2 md:line-clamp-none">
+            <p className="min-w-0 text-sm font-bold uppercase tracking-[0.16em] text-[var(--foreground)] line-clamp-2 lg:line-clamp-none">
               {profile.englishName}
             </p>
           </DocumentLink>
         </div>
 
-        <nav className="hidden items-center gap-2 md:flex">
+        <nav className="hidden items-center gap-2 whitespace-nowrap lg:flex">
           {homeLinks.map((link) => (
             <Button key={link.target} asChild variant="ghost" size="sm">
               <DocumentLink href={sectionHref(link.target)}>
@@ -70,7 +70,7 @@ export function SiteHeader() {
           <ThemeToggle />
         </nav>
 
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <ThemeToggle />
           <Sheet>
             <SheetTrigger asChild>
