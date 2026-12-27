@@ -164,7 +164,7 @@ const { personalProjects, personalPicks, returnTarget } = loadTs('lib/personal-p
 const expectedPicks = {
   all: ['commerce-admin', 'reviewdesk', 'forma-ui'],
   platform: ['reviewdesk', 'fleetops', 'classflow'],
-  commerce: ['rateflow', 'commerce-admin', 'stayflow'],
+  commerce: ['trip-canvas', 'stayflow', 'rateflow'],
   publishing: ['forma-ui', 'campaign-lab', 'canvas-studio'],
 };
 for (const focus of portfolioFocuses) {
@@ -178,7 +178,7 @@ for (const focus of portfolioFocuses) {
   }
   assert.equal(returnTarget('/#careers', focus), '/#careers');
 }
-assert.equal(Object.keys(personalProjects).length, 11);
+assert.equal(Object.keys(personalProjects).length, 12);
 for (const slug of Object.keys(personalProjects)) {
   assert.ok(fs.existsSync(path.join(root, 'app/projects', slug, 'page.tsx')), '개인 프로젝트 상세 누락 ' + slug);
 }
@@ -273,6 +273,17 @@ for (const focus of ['platform', 'publishing', 'commerce']) {
   for (const link of [campaignLab.demo, campaignLab.github]) assert.equal(withFocus(link, focus), link);
 }
 assert.doesNotMatch(workContent, /RateFlow|rateflow/);
+assert.doesNotMatch(workContent, /TripCanvas|trip-canvas/);
+const { tripCanvas } = loadTs('lib/trip-canvas.ts');
+assert.equal(tripCanvas.detail, '/projects/trip-canvas');
+assert.match(tripCanvas.result, /MapLibre 요청 1건 → 0건/);
+for (const focus of portfolioFocuses) {
+  const suffix = focus === 'all' ? '' : '?focus=' + focus;
+  assert.equal(withFocus(tripCanvas.detail, focus), '/projects/trip-canvas' + suffix);
+  for (const link of [tripCanvas.github, tripCanvas.demo, tripCanvas.before, tripCanvas.after, tripCanvas.report, tripCanvas.rules, tripCanvas.tests]) {
+    assert.equal(withFocus(link, focus), link);
+  }
+}
 const { rateflow } = loadTs('lib/rateflow.ts');
 assert.equal(rateflow.detail, '/projects/rateflow');
 assert.equal(rateflow.elapsed, '1.864초');

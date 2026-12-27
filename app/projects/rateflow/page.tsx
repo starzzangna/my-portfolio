@@ -100,6 +100,7 @@ export default function RateFlowPage() {
       </div>
       <div className="mt-3 flex flex-wrap gap-x-6">
         <DocumentLink href="/projects/commerce-admin" className="all-projects">주문 취소와 재고 복원 · Commerce Admin</DocumentLink>
+        <DocumentLink href="/projects/trip-canvas" className="all-projects">여행 일정 편집과 지도 연동 · TripCanvas</DocumentLink>
         <DocumentLink href="/projects/stayflow" className="all-projects">객실 비교와 예약 복구 · StayFlow</DocumentLink>
       </div>
     </article>

@@ -110,7 +110,10 @@ export default function StayFlowPage() {
         <DocumentLink href="/#stayflow" className="all-projects">포트폴리오의 StayFlow로 돌아가기</DocumentLink>
         <PersonalLinks project={stayflow} />
       </div>
-      <DocumentLink href="/projects/commerce-admin" className="all-projects mt-3">운영자의 주문 취소와 재고 복원 · Commerce Admin 보기</DocumentLink>
+      <div className="mt-3 flex flex-wrap gap-x-6">
+        <DocumentLink href="/projects/trip-canvas" className="all-projects">여행 일정 편집과 지도 연동 · TripCanvas</DocumentLink>
+        <DocumentLink href="/projects/commerce-admin" className="all-projects">운영자의 주문 취소와 재고 복원 · Commerce Admin 보기</DocumentLink>
+      </div>
     </article>
   );
 }

@@ -11,7 +11,7 @@ const fileFor = url => path.join(dir, pages || url === '/' ? url + '/index.html'
 const home = fs.readFileSync(fileFor('/'), 'utf8');
 const projects = readData('feProjects');
 const paths = ['/', '/projects', '/projects/fe', '/projects/publish', '/projects/personal', '/projects/relay', '/projects/gittrend-studio',
-  '/projects/forma-ui', '/projects/stayflow', '/projects/canvas-studio', '/projects/classflow', '/projects/campaign-lab', '/projects/fleetops', '/projects/commerce-admin', '/projects/rateflow', '/projects/reviewdesk', ...projects.map(item => '/projects/fe/' + item.slug)];
+  '/projects/forma-ui', '/projects/stayflow', '/projects/canvas-studio', '/projects/classflow', '/projects/campaign-lab', '/projects/fleetops', '/projects/commerce-admin', '/projects/rateflow', '/projects/trip-canvas', '/projects/reviewdesk', ...projects.map(item => '/projects/fe/' + item.slug)];
 let checked = 0;
 for (const url of paths) {
   const html = fs.readFileSync(fileFor(url), 'utf8');
@@ -103,17 +103,37 @@ for (const url of paths) {
         ['commerce-admin', 'reviewdesk', 'forma-ui']);
       assert.ok(!html.includes('class="personal-project"'));
     } else {
-      assert.equal(html.match(/class="personal-project(?: |")/g)?.length, 11);
+      assert.equal(html.match(/class="personal-project(?: |")/g)?.length, 12);
       assert.ok(released < html.indexOf('class="personal-project'));
       assert.ok(!html.includes('<article class="work">'));
       const shortcuts = html.match(/<nav aria-label="개인 프로젝트 바로가기"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
-      assert.equal(shortcuts?.match(/<a href="#[^"]+"[^>]*>/g)?.length, 11);
+      assert.equal(shortcuts?.match(/<a href="#[^"]+"[^>]*>/g)?.length, 12);
       for (const path of paths.filter(item => /^\/projects\/[^/]+$/.test(item) && !['/projects/fe', '/projects/publish', '/projects/personal'].includes(item))) {
         const slug = path.split('/').pop();
         assert.ok(shortcuts.includes('href="#' + slug + '"'), path);
         assert.ok(html.includes('<article id="' + slug + '"'), path);
         assert.ok(html.includes('href="' + prefix + path + '"'), path);
       }
+    }
+  }
+  if (url === '/projects/personal' || url === '/projects/trip-canvas') {
+    const repo = 'https://github.com/starzzangna/trip-canvas';
+    const detail = url === '/projects/trip-canvas';
+    const expected = [repo, 'https://starzzangna.github.io/trip-canvas/', prefix + (detail ? '/projects/personal#trip-canvas' : '/projects/trip-canvas')];
+    const text = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '').replace(/<[^>]+>/g, '');
+    assert.ok(text.includes('MapLibre 요청 1건 → 0건'));
+    if (detail) {
+      expected.push(prefix + '/images/trip-canvas/desktop.png', prefix + '/projects/stayflow', prefix + '/projects/rateflow');
+      for (const file of ['docs/before-prefetch-fix.json', 'docs/benchmark.json', 'docs/performance.md', 'domain/trip.ts', 'tests/trip.spec.ts']) {
+        expected.push(repo + '/blob/c9daef0680b81dbdad859fa92168680e1fb702ee/' + file);
+      }
+      for (const term of ['Vue 3', 'Nuxt 4', '자정 초과', '사본', '1,057,305바이트', '390×844', '98,000원']) assert.ok(text.includes(term), term);
+    }
+    for (const link of expected) assert.ok(html.includes('href="' + link + '"'), url + ' 링크 누락 ' + link);
+    for (const file of detail ? ['desktop.png', 'mobile.png'] : ['desktop.png']) {
+      const src = '/images/trip-canvas/' + file;
+      assert.ok(html.includes(prefix + src) || html.includes(encodeURIComponent(prefix + src)), src);
+      assert.ok(fs.existsSync(path.join(pages ? dir : path.join(root, 'public'), src)), src);
     }
   }
   if (url === '/projects/personal' || url === '/projects/rateflow') {
@@ -352,6 +372,7 @@ for (const url of paths) {
     }
   }
   for (const [, href] of html.matchAll(/<a\b[^>]*?\bhref="([^"]+)"/g)) {
+    if (url === '/projects/trip-canvas' && href === prefix + '/images/trip-canvas/desktop.png') continue;
     if (url === '/projects/rateflow' && href === prefix + '/images/rateflow/rates.png') continue;
     if (!/^[/#]/.test(href) || href.startsWith('//')) continue;
     const [address, anchor] = href.split('#');

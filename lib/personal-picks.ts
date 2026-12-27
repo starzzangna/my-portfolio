@@ -1,6 +1,7 @@
 import type { PortfolioFocus } from './portfolio-focus';
 
 export const personalProjects = {
+  'trip-canvas': ['TripCanvas', 'Vue·Nuxt로 만든 여행 플래너입니다. 방문지를 옮기면 지도 번호와 경비가 바뀌고, 공유 링크로 일정 사본을 엽니다.'],
   rateflow: ['RateFlow', '호텔 요금 엑셀 10만 행에서 오류와 중복을 걸러내고, 정상 변경분 59,120건만 승인한 뒤 복원했습니다.'],
   'commerce-admin': ['Commerce Admin', '주문을 부분 취소할 때 모의 환불액과 재고를 함께 갱신합니다.'],
   reviewdesk: ['ReviewDesk', '리뷰 원문에 없는 인용을 걸러내고 담당자가 답변을 검토한 뒤 승인합니다.'],
@@ -18,7 +19,7 @@ type Slug = keyof typeof personalProjects;
 export const personalPicks: Record<PortfolioFocus, [Slug, Slug, Slug]> = {
   all: ['commerce-admin', 'reviewdesk', 'forma-ui'],
   platform: ['reviewdesk', 'fleetops', 'classflow'],
-  commerce: ['rateflow', 'commerce-admin', 'stayflow'],
+  commerce: ['trip-canvas', 'stayflow', 'rateflow'],
   publishing: ['forma-ui', 'campaign-lab', 'canvas-studio'],
 };
 

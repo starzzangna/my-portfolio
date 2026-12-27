@@ -9,6 +9,7 @@ import { ReviewDeskProject } from '@/components/reviewdesk-project';
 import { FleetOpsProject } from '@/components/fleetops-project';
 import { ClassFlowProject } from '@/components/classflow-project';
 import { CanvasProject } from '@/components/canvas-project';
+import { TripCanvasProject } from '@/components/trip-canvas-project';
 import { RateFlowProject } from '@/components/rateflow-project';
 import { CommerceAdminProject } from '@/components/commerce-admin-project';
 import { StayFlowProject } from '@/components/stayflow-project';
@@ -25,6 +26,7 @@ const examples = {
   fleetops: FleetOpsProject,
   classflow: ClassFlowProject,
   relay: RelayProject,
+  'trip-canvas': TripCanvasProject,
   rateflow: RateFlowProject,
   'commerce-admin': CommerceAdminProject,
   stayflow: StayFlowProject,
