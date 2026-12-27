@@ -18,6 +18,7 @@ const segmentLabels: Record<string, string> = {
   personal: '개인 프로젝트',
   'campaign-lab': 'Campaign Lab',
   'commerce-admin': 'Commerce Admin',
+  rateflow: 'RateFlow',
   reviewdesk: 'ReviewDesk',
   fleetops: 'FleetOps',
   classflow: 'ClassFlow',

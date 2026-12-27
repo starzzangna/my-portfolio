@@ -45,7 +45,20 @@
         "id": "personal-navigation",
         "watch": ["components/legacy-personal-anchor.tsx", "lib/personal-picks.ts"],
         "action": "모바일에서 프로젝트 바로가기를 키보드로 열고 상세와 분야별 추천으로 이동한다. 기존 /projects/fe?focus=commerce#reviewdesk 주소도 연다.",
-        "expect": "10건의 바로가기는 같은 이름의 항목으로 이동한다. 기존 주소는 여행·커머스 분야를 유지하며 새 목록의 ReviewDesk로 연결된다.",
+        "expect": "11건의 바로가기는 같은 이름의 항목으로 이동한다. 기존 주소는 여행·커머스 분야를 유지하며 새 목록의 ReviewDesk로 연결된다.",
+        "test": "scripts/verify-links.cjs"
+      }]
+    },
+    {
+      "id": "rateflow",
+      "name": "호텔 요금 관리 ERP",
+      "route": "/projects/rateflow?focus=commerce",
+      "entry": "app/projects/rateflow/page.tsx",
+      "scenarios": [{
+        "id": "rateflow-case",
+        "watch": ["components/rateflow-project.tsx", "lib/rateflow.ts", "lib/personal-picks.ts"],
+        "action": "여행·커머스 홈의 첫 개인 프로젝트를 열고, 데모와 GitHub 링크, 상세에서 목록과 홈으로 복귀하는 경로를 확인합니다.",
+        "expect": "로컬 실측 조건과 승인 범위가 표시되고 내부 이동 시 commerce가 유지됩니다.",
         "test": "scripts/verify-links.cjs"
       }]
     },

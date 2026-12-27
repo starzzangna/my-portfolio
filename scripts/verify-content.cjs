@@ -164,7 +164,7 @@ const { personalProjects, personalPicks, returnTarget } = loadTs('lib/personal-p
 const expectedPicks = {
   all: ['commerce-admin', 'reviewdesk', 'forma-ui'],
   platform: ['reviewdesk', 'fleetops', 'classflow'],
-  commerce: ['commerce-admin', 'stayflow', 'gittrend-studio'],
+  commerce: ['rateflow', 'commerce-admin', 'stayflow'],
   publishing: ['forma-ui', 'campaign-lab', 'canvas-studio'],
 };
 for (const focus of portfolioFocuses) {
@@ -178,7 +178,7 @@ for (const focus of portfolioFocuses) {
   }
   assert.equal(returnTarget('/#careers', focus), '/#careers');
 }
-assert.equal(Object.keys(personalProjects).length, 10);
+assert.equal(Object.keys(personalProjects).length, 11);
 for (const slug of Object.keys(personalProjects)) {
   assert.ok(fs.existsSync(path.join(root, 'app/projects', slug, 'page.tsx')), '개인 프로젝트 상세 누락 ' + slug);
 }
@@ -271,6 +271,19 @@ for (const focus of ['platform', 'publishing', 'commerce']) {
   assert.equal(withFocus(campaignLab.detail, focus), '/projects/campaign-lab?focus=' + focus);
   assert.equal(withFocus('/#campaign-lab', focus), '/?focus=' + focus + '#campaign-lab');
   for (const link of [campaignLab.demo, campaignLab.github]) assert.equal(withFocus(link, focus), link);
+}
+assert.doesNotMatch(workContent, /RateFlow|rateflow/);
+const { rateflow } = loadTs('lib/rateflow.ts');
+assert.equal(rateflow.detail, '/projects/rateflow');
+assert.equal(rateflow.elapsed, '1.864초');
+for (const focus of portfolioFocuses) {
+  const search = focus === 'all' ? '' : '?focus=' + focus;
+  assert.equal(withFocus(rateflow.detail, focus), '/projects/rateflow' + search);
+  const target = focus === 'commerce' ? '/' : '/projects/personal';
+  assert.equal(withFocus(returnTarget('/#rateflow', focus), focus), target + search + '#rateflow');
+  for (const link of [rateflow.github, rateflow.demo, rateflow.report, rateflow.data, rateflow.logic, rateflow.tests]) {
+    assert.equal(withFocus(link, focus), link);
+  }
 }
 const { commerceAdmin, reduction: commerceReduction } = loadTs('lib/commerce-admin.ts');
 assert.doesNotMatch(workContent, /Commerce Admin|commerce-admin/);

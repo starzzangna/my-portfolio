@@ -9,7 +9,7 @@ React, Next.js, TypeScript로 제작한 개인 포트폴리오입니다. 여행 
 | 분야 | 이력서 연결 주소 | 대표 실무 프로젝트 | 메인 하단 개인 프로젝트 |
 | --- | --- | --- | --- |
 | 플랫폼·자동화 | [A형](https://portfolio-haseon.vercel.app/?focus=platform) | 프로모션 배포 관리자, AI Builder, 이메일 제작 자동화 도구 | ReviewDesk, FleetOps, ClassFlow |
-| 여행·커머스 | [B형](https://portfolio-haseon.vercel.app/?focus=commerce) | 프리비아 호텔 객실 비교, 맞춤여행 견적, USJ 상담 | Commerce Admin, StayFlow, GitTrend Studio |
+| 여행·커머스 | [B형](https://portfolio-haseon.vercel.app/?focus=commerce) | 프리비아 호텔 객실 비교, 맞춤여행 견적, USJ 상담 | RateFlow, Commerce Admin, StayFlow |
 | 퍼블리싱·UI | [C형](https://portfolio-haseon.vercel.app/?focus=publishing) | 공통 UI 디자인 시스템, 투어비스 공통 메뉴, 이메일 제작 자동화 도구 | Forma UI, Campaign Lab, Canvas Studio |
 
 C형은 웹 접근성 인증을 받은 두 사이트와 배포 관리자의 키보드 탐색 개선을 구분해 소개합니다. 첫 화면에서 인증 성과를 선택하면 해당 사례로 이동합니다. 상품 카드와 공통 메뉴 그림은 구현 내용을 설명하기 위한 예시와 구조도입니다. C형 이력서의 개별 프로젝트 링크에도 `?focus=publishing`을 붙여 상세 페이지에서 C형 홈으로 돌아올 수 있습니다.
@@ -22,7 +22,7 @@ C형은 웹 접근성 인증을 받은 두 사이트와 배포 관리자의 키�
 
 [실무 카드](components/work-card.tsx)는 담당 범위, 기술적 판단, 성과 순서로 구성했습니다. 대표 카드에서는 설명 다음에 화면 예시를 배치하고, 프론트엔드 전체 목록에서는 16건의 실무 경험을 글로 비교할 수 있습니다. 퍼블리싱 카드에는 담당 범위와 기록이 남아 있는 기여도 및 웹 접근성 인증 성과를 이미지 위에 표시합니다.
 
-2026년 12월은 개인 프로젝트 10건의 공개 시점입니다. 전체 보기를 선택하면 [개인 프로젝트 전용 페이지](app/projects/personal/page.tsx)에서 프로젝트 이름으로 원하는 항목에 바로 이동할 수 있습니다. 이전에 공유한 `/projects/fe#프로젝트명` 형식의 개인 프로젝트 링크도 새 목록의 같은 항목으로 연결됩니다. 기존 홈 복귀 링크가 가리키는 프로젝트가 현재 분야의 세 건에 포함되지 않으면 전체 목록의 해당 항목으로 연결합니다. 2026년 9~11월의 [개인 개발 활동](lib/personal-activity.json)은 홈 하단에서 펼쳐 볼 수 있습니다. 주소의 `focus` 값은 홈, 목록, 상세 화면 사이를 이동할 때 유지됩니다. 값이 없거나 잘못되었거나 중복되면 종합 화면을 표시합니다. 외부 데모와 GitHub 주소는 그대로 사용합니다.
+2026년 12월은 개인 프로젝트 11건의 공개 시점입니다. 전체 보기를 선택하면 [개인 프로젝트 전용 페이지](app/projects/personal/page.tsx)에서 프로젝트 이름으로 원하는 항목에 바로 이동할 수 있습니다. 이전에 공유한 `/projects/fe#프로젝트명` 형식의 개인 프로젝트 링크도 새 목록의 같은 항목으로 연결됩니다. 기존 홈 복귀 링크가 가리키는 프로젝트가 현재 분야의 세 건에 포함되지 않으면 전체 목록의 해당 항목으로 연결합니다. 2026년 9~11월의 [개인 개발 활동](lib/personal-activity.json)은 홈 하단에서 펼쳐 볼 수 있습니다. 주소의 `focus` 값은 홈, 목록, 상세 화면 사이를 이동할 때 유지됩니다. 값이 없거나 잘못되었거나 중복되면 종합 화면을 표시합니다. 외부 데모와 GitHub 주소는 그대로 사용합니다.
 
 GitHub Pages 정적 배포와 기존 상세 주소를 함께 지원하기 위해 브라우저에서 URL을 읽습니다. 초기 HTML은 종합 화면이며 자바스크립트 실행 후 선택한 분야를 반영합니다. 이전 방문의 선택이 다른 이력서에 영향을 주지 않도록 쿠키나 로컬 저장소에는 저장하지 않습니다. 로컬에서는 `/?focus=platform`, `/?focus=commerce`, `/?focus=publishing`을 각각 열고 대표 카드, 상세 페이지의 홈 링크, 새로고침과 뒤로 가기를 확인합니다.
 
@@ -33,6 +33,12 @@ Campaign Lab은 C형에 소개하는 개인 프로젝트입니다. 배너와 상
 Morrow에서 모바일용 WebP를 적용해 사진 4장의 응답 본문 합계를 570,870바이트에서 79,300바이트로 86.1% 줄였습니다. LCP 중앙값은 2,348ms에서 1,380ms로 41.2% 단축했습니다. 로컬 Chrome 390px, DPR 1, 4Mbps에서 조건별 5회 측정했습니다.
 
 [브랜드 비교와 측정 조건](https://portfolio-haseon.vercel.app/projects/campaign-lab?focus=publishing) · [데모 실행](https://starzzangna.github.io/campaign-lab/) · [GitHub 저장소](https://github.com/starzzangna/campaign-lab)
+
+## RateFlow · 호텔 요금 관리 ERP
+
+[설계와 검증 과정](https://portfolio-haseon.vercel.app/projects/rateflow?focus=commerce) · [공개 데모](https://starzzangna.github.io/rateflow/) · [GitHub](https://github.com/starzzangna/rateflow)
+
+공급사 요금표에서 호텔·객실·적용일이 겹치는 행과 입력 오류를 제외하고 요금과 재고를 함께 승인합니다. Web Worker로 엑셀 파싱과 검증을 분리하고, 가상 스크롤로 표의 일부만 렌더링했습니다. [로컬 Chrome과 메모리 PGlite에서 측정한 결과](https://github.com/starzzangna/rateflow/blob/3fe712fbaa1c8f025a33caab1344d010e61e1098/docs/performance.md), 합성 XLSX 10만 행을 가져오기로 확정한 시점부터 표가 표시될 때까지 중앙값은 1.864초였습니다. 공개 데모는 IndexedDB에 저장하며 같은 브라우저의 두 탭에서 충돌 처리를 확인할 수 있습니다.
 
 ## Commerce Admin · 주문 취소와 재고 관리
 
@@ -134,7 +140,7 @@ npm run build
 node scripts/verify-links.cjs
 ```
 
-일반 배포에서는 루트 경로를 사용합니다. 내부 링크와 이미지에만 빌드 설정의 접두 경로를 적용합니다. `node scripts/verify-links.cjs`는 홈, 프로젝트 목록, FE 상세와 개인 프로젝트 열 건의 내부 링크와 섹션 이동을 검사합니다. 외부 링크 주소와 이미지 경로도 함께 확인합니다.
+일반 배포에서는 루트 경로를 사용합니다. 내부 링크와 이미지에만 빌드 설정의 접두 경로를 적용합니다. `node scripts/verify-links.cjs`는 홈, 프로젝트 목록, FE 상세와 개인 프로젝트 11건의 내부 링크와 섹션 이동을 검사합니다. 외부 링크 주소와 이미지 경로도 함께 확인합니다.
 
 정적 산출물은 `out/`에 생성합니다. 이 저장소에는 GitHub Pages 자동 배포 설정이 포함되어 있지 않습니다.
 

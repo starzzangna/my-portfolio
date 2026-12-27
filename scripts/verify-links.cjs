@@ -11,7 +11,7 @@ const fileFor = url => path.join(dir, pages || url === '/' ? url + '/index.html'
 const home = fs.readFileSync(fileFor('/'), 'utf8');
 const projects = readData('feProjects');
 const paths = ['/', '/projects', '/projects/fe', '/projects/publish', '/projects/personal', '/projects/relay', '/projects/gittrend-studio',
-  '/projects/forma-ui', '/projects/stayflow', '/projects/canvas-studio', '/projects/classflow', '/projects/campaign-lab', '/projects/fleetops', '/projects/commerce-admin', '/projects/reviewdesk', ...projects.map(item => '/projects/fe/' + item.slug)];
+  '/projects/forma-ui', '/projects/stayflow', '/projects/canvas-studio', '/projects/classflow', '/projects/campaign-lab', '/projects/fleetops', '/projects/commerce-admin', '/projects/rateflow', '/projects/reviewdesk', ...projects.map(item => '/projects/fe/' + item.slug)];
 let checked = 0;
 for (const url of paths) {
   const html = fs.readFileSync(fileFor(url), 'utf8');
@@ -103,17 +103,38 @@ for (const url of paths) {
         ['commerce-admin', 'reviewdesk', 'forma-ui']);
       assert.ok(!html.includes('class="personal-project"'));
     } else {
-      assert.equal(html.match(/class="personal-project(?: |")/g)?.length, 10);
+      assert.equal(html.match(/class="personal-project(?: |")/g)?.length, 11);
       assert.ok(released < html.indexOf('class="personal-project'));
       assert.ok(!html.includes('<article class="work">'));
       const shortcuts = html.match(/<nav aria-label="개인 프로젝트 바로가기"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
-      assert.equal(shortcuts?.match(/<a href="#[^"]+"[^>]*>/g)?.length, 10);
+      assert.equal(shortcuts?.match(/<a href="#[^"]+"[^>]*>/g)?.length, 11);
       for (const path of paths.filter(item => /^\/projects\/[^/]+$/.test(item) && !['/projects/fe', '/projects/publish', '/projects/personal'].includes(item))) {
         const slug = path.split('/').pop();
         assert.ok(shortcuts.includes('href="#' + slug + '"'), path);
         assert.ok(html.includes('<article id="' + slug + '"'), path);
         assert.ok(html.includes('href="' + prefix + path + '"'), path);
       }
+    }
+  }
+  if (url === '/projects/personal' || url === '/projects/rateflow') {
+    const repo = 'https://github.com/starzzangna/rateflow';
+    const detail = url === '/projects/rateflow';
+    const expected = [repo, 'https://starzzangna.github.io/rateflow/', prefix + (detail ? '/projects/personal#rateflow' : '/projects/rateflow')];
+    if (detail) {
+      expected.push(prefix + '/images/rateflow/rates.png');
+      for (const file of ['docs/benchmark.json', 'docs/performance.md', 'shared/transition.ts', 'tests/workflow.spec.ts']) {
+        expected.push(repo + '/blob/3fe712fbaa1c8f025a33caab1344d010e61e1098/' + file);
+      }
+      for (const term of ['59,120건', '59,121건', '70만 셀', '196,000원', 'IndexedDB', 'Web Worker']) {
+        assert.ok(html.replace(/<[^>]+>/g, '').includes(term), term);
+      }
+    }
+    for (const link of expected) assert.ok(html.includes('href="' + link + '"'), url + ' 링크 누락 ' + link);
+    assert.ok(html.includes('1.864초'));
+    for (const file of detail ? ['rates.png', 'approval.png'] : ['rates.png']) {
+      const src = '/images/rateflow/' + file;
+      assert.ok(html.includes(prefix + src) || html.includes(encodeURIComponent(prefix + src)), src);
+      assert.ok(fs.existsSync(path.join(pages ? dir : path.join(root, 'public'), src)), src);
     }
   }
   if (url === '/projects/stayflow' || url === '/projects/commerce-admin') {
@@ -331,6 +352,7 @@ for (const url of paths) {
     }
   }
   for (const [, href] of html.matchAll(/<a\b[^>]*?\bhref="([^"]+)"/g)) {
+    if (url === '/projects/rateflow' && href === prefix + '/images/rateflow/rates.png') continue;
     if (!/^[/#]/.test(href) || href.startsWith('//')) continue;
     const [address, anchor] = href.split('#');
     const [pathname, query] = address.split('?');

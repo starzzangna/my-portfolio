@@ -9,6 +9,7 @@ import { ReviewDeskProject } from '@/components/reviewdesk-project';
 import { FleetOpsProject } from '@/components/fleetops-project';
 import { ClassFlowProject } from '@/components/classflow-project';
 import { CanvasProject } from '@/components/canvas-project';
+import { RateFlowProject } from '@/components/rateflow-project';
 import { CommerceAdminProject } from '@/components/commerce-admin-project';
 import { StayFlowProject } from '@/components/stayflow-project';
 import { GitTrendProject } from '@/components/gittrend-project';
@@ -24,6 +25,7 @@ const examples = {
   fleetops: FleetOpsProject,
   classflow: ClassFlowProject,
   relay: RelayProject,
+  rateflow: RateFlowProject,
   'commerce-admin': CommerceAdminProject,
   stayflow: StayFlowProject,
   'gittrend-studio': GitTrendProject,
@@ -48,7 +50,7 @@ export default function PersonalProjectsPage() {
       <p className="text-sm text-[var(--muted-foreground)] sm:mt-3">
         <time dateTime="2026-12">2026.12 공개</time> · 1인 설계 및 개발
       </p>
-      <nav aria-label="개인 프로젝트 바로가기" className="my-6 grid grid-cols-2 gap-x-4 border-y py-2 sm:grid-cols-3 lg:grid-cols-5">
+      <nav aria-label="개인 프로젝트 바로가기" className="my-6 grid grid-cols-2 gap-x-4 border-y py-2 sm:grid-cols-3 lg:grid-cols-4">
         {slugs.map(slug => (
           <a key={slug} href={'#' + slug} className="flex min-h-11 items-center justify-between gap-1 text-sm font-semibold hover:underline">
             {personalProjects[slug][0]} <ArrowDown size={15} aria-hidden="true" className="shrink-0 text-[var(--accent)]" />
