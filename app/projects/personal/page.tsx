@@ -3,6 +3,7 @@ import { ArrowDown, ArrowLeft } from 'lucide-react';
 import { DocumentLink } from '@/components/document-link';
 import { PersonalActivity } from '@/components/personal-activity';
 import { personalProjects } from '@/lib/personal-picks';
+import { AccessLensProject } from '@/components/access-lens-project';
 import { FormaProject } from '@/components/forma-project';
 import { CampaignLabProject } from '@/components/campaign-lab-project';
 import { ReviewDeskProject } from '@/components/reviewdesk-project';
@@ -31,6 +32,7 @@ const examples = {
   'commerce-admin': CommerceAdminProject,
   stayflow: StayFlowProject,
   'gittrend-studio': GitTrendProject,
+  'access-lens': AccessLensProject,
   'forma-ui': FormaProject,
   'campaign-lab': CampaignLabProject,
   'canvas-studio': CanvasProject,

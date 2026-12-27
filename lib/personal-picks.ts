@@ -5,6 +5,7 @@ export const personalProjects = {
   rateflow: ['RateFlow', '호텔 요금 엑셀 10만 행에서 오류와 중복을 걸러내고, 정상 변경분 59,120건만 승인한 뒤 복원했습니다.'],
   'commerce-admin': ['Commerce Admin', '주문을 부분 취소할 때 모의 환불액과 재고를 함께 갱신합니다.'],
   reviewdesk: ['ReviewDesk', '리뷰 원문에 없는 인용을 걸러내고 담당자가 답변을 검토한 뒤 승인합니다.'],
+  'access-lens': ['AccessLens', 'Chrome 확장 프로그램으로 웹 접근성 오류를 찾아 화면에 표시하고, 수정 전후를 비교해 남은 오류를 구분합니다.'],
   'forma-ui': ['Forma UI', '예약과 편집 화면에서 키보드 조작과 오류 안내를 공유하는 React 컴포넌트 12종을 만들었습니다.'],
   fleetops: ['FleetOps', '실시간 차량 관제에서 새 신호가 들어와도 같은 기준으로 운행 이력을 조회합니다.'],
   classflow: ['ClassFlow', '화상 수업에 재접속하면 출석을 중복 기록하지 않고 판서와 채팅을 복원합니다.'],
@@ -20,7 +21,7 @@ export const personalPicks: Record<PortfolioFocus, [Slug, Slug, Slug]> = {
   all: ['commerce-admin', 'reviewdesk', 'forma-ui'],
   platform: ['reviewdesk', 'fleetops', 'classflow'],
   commerce: ['trip-canvas', 'stayflow', 'rateflow'],
-  publishing: ['forma-ui', 'campaign-lab', 'canvas-studio'],
+  publishing: ['access-lens', 'forma-ui', 'campaign-lab'],
 };
 
 // 현재 홈에 없는 개인 프로젝트는 전체 목록의 같은 카드로 바로 복귀한다.

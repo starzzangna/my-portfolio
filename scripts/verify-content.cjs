@@ -165,7 +165,7 @@ const expectedPicks = {
   all: ['commerce-admin', 'reviewdesk', 'forma-ui'],
   platform: ['reviewdesk', 'fleetops', 'classflow'],
   commerce: ['trip-canvas', 'stayflow', 'rateflow'],
-  publishing: ['forma-ui', 'campaign-lab', 'canvas-studio'],
+  publishing: ['access-lens', 'forma-ui', 'campaign-lab'],
 };
 for (const focus of portfolioFocuses) {
   assert.deepEqual(Array.from(personalPicks[focus]), expectedPicks[focus]);
@@ -178,7 +178,7 @@ for (const focus of portfolioFocuses) {
   }
   assert.equal(returnTarget('/#careers', focus), '/#careers');
 }
-assert.equal(Object.keys(personalProjects).length, 12);
+assert.equal(Object.keys(personalProjects).length, 13);
 for (const slug of Object.keys(personalProjects)) {
   assert.ok(fs.existsSync(path.join(root, 'app/projects', slug, 'page.tsx')), '개인 프로젝트 상세 누락 ' + slug);
 }
@@ -262,6 +262,13 @@ assert.equal(sortProjectsByDate(projects)[1].slug, 'ai-builder');
 assert.equal(sortProjectsByDate(projects)[5].slug, 'hotel-room-review-improvement');
 // 개인 프로젝트의 실험 결과가 회사 실적이나 경력기술서에 섞이지 않도록 검사한다.
 const workContent = JSON.stringify([careers, projects]);
+const { accessLens } = loadTs('lib/access-lens.ts');
+assert.doesNotMatch(workContent, /AccessLens|access-lens/);
+assert.equal(accessLens.title, personalProjects['access-lens'][0]);
+assert.equal(withFocus(accessLens.detail, 'publishing'), '/projects/access-lens?focus=publishing');
+for (const link of [accessLens.demo, accessLens.github, accessLens.worker, accessLens.tests, accessLens.comparison, accessLens.verification]) {
+  assert.equal(withFocus(link, 'publishing'), link);
+}
 const { campaignLab, photos, lcp } = loadTs('lib/campaign-lab.ts');
 assert.doesNotMatch(workContent, /Campaign Lab|campaign-lab/);
 assert.deepEqual([photos.before, photos.after, photos.reduction], [570870, 79300, '86.1%']);

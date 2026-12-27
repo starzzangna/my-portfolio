@@ -16,6 +16,7 @@ const segmentLabels: Record<string, string> = {
   dadum: '다듬',
   projects: '프로젝트',
   personal: '개인 프로젝트',
+  'access-lens': 'AccessLens',
   'campaign-lab': 'Campaign Lab',
   'commerce-admin': 'Commerce Admin',
   'trip-canvas': 'TripCanvas',

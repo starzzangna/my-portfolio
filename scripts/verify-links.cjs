@@ -11,7 +11,7 @@ const fileFor = url => path.join(dir, pages || url === '/' ? url + '/index.html'
 const home = fs.readFileSync(fileFor('/'), 'utf8');
 const projects = readData('feProjects');
 const paths = ['/', '/projects', '/projects/fe', '/projects/publish', '/projects/personal', '/projects/relay', '/projects/gittrend-studio',
-  '/projects/forma-ui', '/projects/stayflow', '/projects/canvas-studio', '/projects/classflow', '/projects/campaign-lab', '/projects/fleetops', '/projects/commerce-admin', '/projects/rateflow', '/projects/trip-canvas', '/projects/reviewdesk', ...projects.map(item => '/projects/fe/' + item.slug)];
+  '/projects/access-lens', '/projects/forma-ui', '/projects/stayflow', '/projects/canvas-studio', '/projects/classflow', '/projects/campaign-lab', '/projects/fleetops', '/projects/commerce-admin', '/projects/rateflow', '/projects/trip-canvas', '/projects/reviewdesk', ...projects.map(item => '/projects/fe/' + item.slug)];
 let checked = 0;
 for (const url of paths) {
   const html = fs.readFileSync(fileFor(url), 'utf8');
@@ -103,17 +103,37 @@ for (const url of paths) {
         ['commerce-admin', 'reviewdesk', 'forma-ui']);
       assert.ok(!html.includes('class="personal-project"'));
     } else {
-      assert.equal(html.match(/class="personal-project(?: |")/g)?.length, 12);
+      assert.equal(html.match(/class="personal-project(?: |")/g)?.length, 13);
       assert.ok(released < html.indexOf('class="personal-project'));
       assert.ok(!html.includes('<article class="work">'));
       const shortcuts = html.match(/<nav aria-label="개인 프로젝트 바로가기"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
-      assert.equal(shortcuts?.match(/<a href="#[^"]+"[^>]*>/g)?.length, 12);
+      assert.equal(shortcuts?.match(/<a href="#[^"]+"[^>]*>/g)?.length, 13);
       for (const path of paths.filter(item => /^\/projects\/[^/]+$/.test(item) && !['/projects/fe', '/projects/publish', '/projects/personal'].includes(item))) {
         const slug = path.split('/').pop();
         assert.ok(shortcuts.includes('href="#' + slug + '"'), path);
         assert.ok(html.includes('<article id="' + slug + '"'), path);
         assert.ok(html.includes('href="' + prefix + path + '"'), path);
       }
+    }
+  }
+  if (url === '/projects/personal' || url === '/projects/access-lens') {
+    const repo = 'https://github.com/starzzangna/access-lens';
+    const detail = url === '/projects/access-lens';
+    const links = [repo, 'https://starzzangna.github.io/access-lens/', prefix + (detail ? '/projects/personal#access-lens' : '/projects/access-lens')];
+    const text = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '').replace(/<[^>]+>/g, '');
+    assert.ok(text.includes('숙소 예제의 자동 검출 오류 4건 → 0건'));
+    if (detail) {
+      links.push(prefix + '/images/access-lens/demo.png');
+      for (const file of ['scripts/worker.js', 'tests/extension.spec.ts', 'src/model.ts', 'docs/verification.md']) {
+        links.push(repo + '/blob/4564fed2041a7b4e6b9dec525e73a658d3dc182b/' + file);
+      }
+      for (const term of ['activeTab', 'chrome.action.onClicked', 'axe-core', '규칙 ID', '판정 보류', '16가지', '수동 검토']) assert.ok(text.includes(term), term);
+    }
+    for (const link of links) assert.ok(html.includes('href="' + link + '"'), url + ' 링크 누락 ' + link);
+    for (const file of detail ? ['demo.png', 'panel.png', 'compare.png'] : ['demo.png']) {
+      const src = '/images/access-lens/' + file;
+      assert.ok(html.includes('src="' + prefix + src + '"') || html.includes('url=' + encodeURIComponent(prefix + src)), src);
+      assert.ok(fs.existsSync(path.join(pages ? dir : path.join(root, 'public'), src)), src);
     }
   }
   if (url === '/projects/personal' || url === '/projects/trip-canvas') {
@@ -372,6 +392,7 @@ for (const url of paths) {
     }
   }
   for (const [, href] of html.matchAll(/<a\b[^>]*?\bhref="([^"]+)"/g)) {
+    if (url === '/projects/access-lens' && href === prefix + '/images/access-lens/demo.png') continue;
     if (url === '/projects/trip-canvas' && href === prefix + '/images/trip-canvas/desktop.png') continue;
     if (url === '/projects/rateflow' && href === prefix + '/images/rateflow/rates.png') continue;
     if (!/^[/#]/.test(href) || href.startsWith('//')) continue;
