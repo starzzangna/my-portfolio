@@ -6,6 +6,7 @@ import { personalProjects } from '@/lib/personal-picks';
 import { AccessLensProject } from '@/components/access-lens-project';
 import { FormaProject } from '@/components/forma-project';
 import { CampaignLabProject } from '@/components/campaign-lab-project';
+import { FlagdeckProject } from '@/components/flagdeck-project';
 import { ReviewDeskProject } from '@/components/reviewdesk-project';
 import { FleetOpsProject } from '@/components/fleetops-project';
 import { ClassFlowProject } from '@/components/classflow-project';
@@ -23,6 +24,7 @@ export const metadata: Metadata = {
 };
 
 const examples = {
+  flagdeck: FlagdeckProject,
   reviewdesk: ReviewDeskProject,
   fleetops: FleetOpsProject,
   classflow: ClassFlowProject,

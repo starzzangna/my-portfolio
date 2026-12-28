@@ -21,6 +21,7 @@ const segmentLabels: Record<string, string> = {
   'commerce-admin': 'Commerce Admin',
   'trip-canvas': 'TripCanvas',
   rateflow: 'RateFlow',
+  flagdeck: 'Flagdeck',
   reviewdesk: 'ReviewDesk',
   fleetops: 'FleetOps',
   classflow: 'ClassFlow',

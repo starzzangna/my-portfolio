@@ -163,7 +163,7 @@ const { portfolioFocuses, readFocus, withFocus, isPortfolioDocument } = loadTs('
 const { personalProjects, personalPicks, returnTarget } = loadTs('lib/personal-picks.ts');
 const expectedPicks = {
   all: ['commerce-admin', 'reviewdesk', 'forma-ui'],
-  platform: ['reviewdesk', 'fleetops', 'classflow'],
+  platform: ['flagdeck', 'reviewdesk', 'fleetops'],
   commerce: ['trip-canvas', 'stayflow', 'rateflow'],
   publishing: ['access-lens', 'forma-ui', 'campaign-lab'],
 };
@@ -178,7 +178,7 @@ for (const focus of portfolioFocuses) {
   }
   assert.equal(returnTarget('/#careers', focus), '/#careers');
 }
-assert.equal(Object.keys(personalProjects).length, 13);
+assert.equal(Object.keys(personalProjects).length, 14);
 for (const slug of Object.keys(personalProjects)) {
   assert.ok(fs.existsSync(path.join(root, 'app/projects', slug, 'page.tsx')), '개인 프로젝트 상세 누락 ' + slug);
 }
@@ -262,6 +262,16 @@ assert.equal(sortProjectsByDate(projects)[1].slug, 'ai-builder');
 assert.equal(sortProjectsByDate(projects)[5].slug, 'hotel-room-review-improvement');
 // 개인 프로젝트의 실험 결과가 회사 실적이나 경력기술서에 섞이지 않도록 검사한다.
 const workContent = JSON.stringify([careers, projects]);
+const { flagdeck } = loadTs('lib/flagdeck.ts');
+assert.doesNotMatch(workContent, /Flagdeck|flagdeck|97\.4%/);
+assert.equal(flagdeck.title, personalProjects.flagdeck[0]);
+assert.equal(withFocus(flagdeck.detail, 'platform'), '/projects/flagdeck?focus=platform');
+assert.equal(flagdeck.result, '반복 판정 연산 시간 97.4% 단축');
+assert.deepEqual([flagdeck.direct, flagdeck.indexed], [194.38, 5.047]);
+assert.deepEqual([flagdeck.counts[35], flagdeck.counts[75]], ['3,422', '7,504']);
+for (const link of [flagdeck.demo, flagdeck.github, flagdeck.store, flagdeck.samples, flagdeck.policy, flagdeck.benchmark, flagdeck.tests]) {
+  assert.equal(withFocus(link, 'platform'), link);
+}
 const { accessLens } = loadTs('lib/access-lens.ts');
 assert.doesNotMatch(workContent, /AccessLens|access-lens/);
 assert.equal(accessLens.title, personalProjects['access-lens'][0]);
