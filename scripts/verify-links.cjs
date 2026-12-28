@@ -127,6 +127,7 @@ for (const url of paths) {
     assert.ok(text.includes('합성 요청 5만 건 파싱·분석 68.02ms'));
     if (detail) {
       links.push(prefix + src);
+      assert.equal(html.match(/<button [^>]*disabled=""[^>]*aria-pressed="(?:true|false)"[^>]*>변경 (?:전|후)<\/button>/g)?.length, 2, '초기 로딩 중 비교 버튼 상태');
       for (const file of ['src/domain.ts', 'src/reader.ts', 'src/main.tsx', 'tests/app.spec.ts', 'docs/benchmark.json', 'scripts/benchmark.mjs']) {
         links.push(repo + '/blob/0ee561d298efe3066807a9c785146068e34c0c96/' + file);
       }
