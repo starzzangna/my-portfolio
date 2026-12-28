@@ -8,7 +8,7 @@ React, Next.js, TypeScript로 제작한 개인 포트폴리오입니다. 여행 
 
 | 분야 | 이력서 연결 주소 | 대표 실무 프로젝트 | 메인 하단 개인 프로젝트 |
 | --- | --- | --- | --- |
-| 플랫폼·자동화 | [A형](https://portfolio-haseon.vercel.app/?focus=platform) | 프로모션 배포 관리자, AI Builder, 이메일 제작 자동화 도구 | Flagdeck, ReviewDesk, FleetOps |
+| 플랫폼·자동화 | [A형](https://portfolio-haseon.vercel.app/?focus=platform) | 프로모션 배포 관리자, AI Builder, 이메일 제작 자동화 도구 | TraceView, Flagdeck, ReviewDesk |
 | 여행·커머스 | [B형](https://portfolio-haseon.vercel.app/?focus=commerce) | 프리비아 호텔 객실 비교, 맞춤여행 견적, USJ 상담 | TripCanvas, StayFlow, RateFlow |
 | 퍼블리싱·UI | [C형](https://portfolio-haseon.vercel.app/?focus=publishing) | 공통 UI 디자인 시스템, 투어비스 공통 메뉴, 이메일 제작 자동화 도구 | AccessLens, Forma UI, Campaign Lab |
 
@@ -22,9 +22,15 @@ C형은 웹 접근성 인증을 받은 두 사이트와 배포 관리자의 키�
 
 [실무 카드](components/work-card.tsx)는 담당 범위, 기술적 판단, 성과 순서로 구성했습니다. 대표 카드에서는 설명 다음에 화면 예시를 배치하고, 프론트엔드 전체 목록에서는 16건의 실무 경험을 글로 비교할 수 있습니다. 퍼블리싱 카드에는 담당 범위와 기록이 남아 있는 기여도 및 웹 접근성 인증 성과를 이미지 위에 표시합니다.
 
-2026년 12월은 개인 프로젝트 14건의 공개 시점입니다. 전체 보기를 선택하면 [개인 프로젝트 전용 페이지](app/projects/personal/page.tsx)에서 프로젝트 이름으로 원하는 항목에 바로 이동할 수 있습니다. 이전에 공유한 `/projects/fe#프로젝트명` 형식의 개인 프로젝트 링크도 새 목록의 같은 항목으로 연결됩니다. 기존 홈 복귀 링크가 가리키는 프로젝트가 현재 분야의 세 건에 포함되지 않으면 전체 목록의 해당 항목으로 연결합니다. 2026년 9~11월의 [개인 개발 활동](lib/personal-activity.json)은 홈 하단에서 펼쳐 볼 수 있습니다. 주소의 `focus` 값은 홈, 목록, 상세 화면 사이를 이동할 때 유지됩니다. 값이 없거나 잘못되었거나 중복되면 종합 화면을 표시합니다. 외부 데모와 GitHub 주소는 그대로 사용합니다.
+2026년 12월은 개인 프로젝트 15건의 공개 시점입니다. 전체 보기를 선택하면 [개인 프로젝트 전용 페이지](app/projects/personal/page.tsx)에서 프로젝트 이름으로 원하는 항목에 바로 이동할 수 있습니다. 이전에 공유한 `/projects/fe#프로젝트명` 형식의 개인 프로젝트 링크도 새 목록의 같은 항목으로 연결됩니다. 기존 홈 복귀 링크가 가리키는 프로젝트가 현재 분야의 세 건에 포함되지 않으면 전체 목록의 해당 항목으로 연결합니다. 2026년 9~11월의 [개인 개발 활동](lib/personal-activity.json)은 홈 하단에서 펼쳐 볼 수 있습니다. 주소의 `focus` 값은 홈, 목록, 상세 화면 사이를 이동할 때 유지됩니다. 값이 없거나 잘못되었거나 중복되면 종합 화면을 표시합니다. 외부 데모와 GitHub 주소는 그대로 사용합니다.
 
 GitHub Pages 정적 배포와 기존 상세 주소를 함께 지원하기 위해 브라우저에서 URL을 읽습니다. 초기 HTML은 종합 화면이며 자바스크립트 실행 후 선택한 분야를 반영합니다. 이전 방문의 선택이 다른 이력서에 영향을 주지 않도록 쿠키나 로컬 저장소에는 저장하지 않습니다. 로컬에서는 `/?focus=platform`, `/?focus=commerce`, `/?focus=publishing`을 각각 열고 대표 카드, 상세 페이지의 홈 링크, 새로고침과 뒤로 가기를 확인합니다.
+
+## TraceView · 네트워크 성능 진단
+
+[요청 타임라인 전후 비교와 장애 복구](https://portfolio-haseon.vercel.app/projects/traceview?focus=platform) · [데모 실행](https://starzzangna.github.io/traceview/) · [GitHub 저장소](https://github.com/starzzangna/traceview)
+
+Web Worker에서 HAR 파일을 처리하고 요청별 응답 대기와 수신 시간을 구분했습니다. 비교 파일 분석에 실패하면 기존 결과를 유지하고, 15초 시간 초과 시 작업을 종료한 뒤 재시도할 수 있습니다. 합성 요청 5만 건의 파싱·분석은 [로컬 Node.js 7회 중앙값 68.02ms](https://github.com/starzzangna/traceview/blob/0ee561d298efe3066807a9c785146068e34c0c96/docs/benchmark.json)였습니다. 파일 읽기와 화면 표시 시간은 제외했습니다. 상세 페이지의 전후 비교는 로컬 서버 응답 조건을 바꿔 기록한 예시입니다.
 
 ## Flagdeck · 기능 공개 관리 도구
 
@@ -158,7 +164,7 @@ npm run build
 node scripts/verify-links.cjs
 ```
 
-일반 배포에서는 루트 경로를 사용합니다. 내부 링크와 이미지에만 빌드 설정의 접두 경로를 적용합니다. `node scripts/verify-links.cjs`는 홈, 프로젝트 목록, FE 상세와 개인 프로젝트 14건의 내부 링크와 섹션 이동을 검사합니다. 외부 링크 주소와 이미지 경로도 함께 확인합니다.
+일반 배포에서는 루트 경로를 사용합니다. 내부 링크와 이미지에만 빌드 설정의 접두 경로를 적용합니다. `node scripts/verify-links.cjs`는 홈, 프로젝트 목록, FE 상세와 개인 프로젝트 15건의 내부 링크와 섹션 이동을 검사합니다. 외부 링크 주소와 이미지 경로도 함께 확인합니다.
 
 정적 산출물은 `out/`에 생성합니다. 이 저장소에는 GitHub Pages 자동 배포 설정이 포함되어 있지 않습니다.
 

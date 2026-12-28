@@ -89,6 +89,19 @@
       }]
     },
     {
+      "id": "traceview",
+      "name": "TraceView 요청 타임라인",
+      "route": "/projects/traceview?focus=platform",
+      "entry": "app/projects/traceview/page.tsx",
+      "scenarios": [{
+        "id": "traceview-compare",
+        "watch": ["lib/traceview.ts", "components/traceview-example.tsx", "components/traceview-project.tsx"],
+        "action": "플랫폼 분야 카드에서 상세를 열고 Tab과 Space로 변경 후를 고른 뒤 Enter로 변경 전을 다시 선택한다.",
+        "expect": "시간축과 전체 비교표는 유지되고 rooms 대기 시간과 offers 상태가 바뀐다. 320px에서도 표가 화면에 들어오며 카드로 돌아가면 분야와 초점이 유지된다.",
+        "test": "scripts/verify-links.cjs"
+      }]
+    },
+    {
       "id": "detail",
       "name": "프로젝트 상세",
       "route": "/projects/[type]/[slug]",

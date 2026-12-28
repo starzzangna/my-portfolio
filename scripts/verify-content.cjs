@@ -163,7 +163,7 @@ const { portfolioFocuses, readFocus, withFocus, isPortfolioDocument } = loadTs('
 const { personalProjects, personalPicks, returnTarget } = loadTs('lib/personal-picks.ts');
 const expectedPicks = {
   all: ['commerce-admin', 'reviewdesk', 'forma-ui'],
-  platform: ['flagdeck', 'reviewdesk', 'fleetops'],
+  platform: ['traceview', 'flagdeck', 'reviewdesk'],
   commerce: ['trip-canvas', 'stayflow', 'rateflow'],
   publishing: ['access-lens', 'forma-ui', 'campaign-lab'],
 };
@@ -178,7 +178,7 @@ for (const focus of portfolioFocuses) {
   }
   assert.equal(returnTarget('/#careers', focus), '/#careers');
 }
-assert.equal(Object.keys(personalProjects).length, 14);
+assert.equal(Object.keys(personalProjects).length, 15);
 for (const slug of Object.keys(personalProjects)) {
   assert.ok(fs.existsSync(path.join(root, 'app/projects', slug, 'page.tsx')), '개인 프로젝트 상세 누락 ' + slug);
 }
@@ -262,6 +262,18 @@ assert.equal(sortProjectsByDate(projects)[1].slug, 'ai-builder');
 assert.equal(sortProjectsByDate(projects)[5].slug, 'hotel-room-review-improvement');
 // 개인 프로젝트의 실험 결과가 회사 실적이나 경력기술서에 섞이지 않도록 검사한다.
 const workContent = JSON.stringify([careers, projects]);
+const { traceview, traces } = loadTs('lib/traceview.ts');
+assert.doesNotMatch(workContent, /TraceView|traceview|68\.02ms/);
+assert.equal(traceview.title, personalProjects.traceview[0]);
+assert.equal(withFocus(traceview.detail, 'platform'), '/projects/traceview?focus=platform');
+assert.equal(traceview.result, '합성 요청 5만 건 파싱·분석 68.02ms');
+assert.deepEqual(Array.from(traces, t => [t.label, t.bytes, t.errors]), [['변경 전', 65881, 1], ['변경 후', 8530, 0]]);
+for (const trace of traces) {
+  assert.equal(trace.p95, Math.max(...trace.rows.map(r => r.duration)));
+  assert.equal(trace.span, Math.max(...trace.rows.map(r => r.start + r.duration)));
+  assert.equal(trace.errors, trace.rows.filter(r => r.status >= 400).length);
+  assert.ok(trace.rows.every(r => r.wait + r.receive <= r.duration + 0.001));
+}
 const { flagdeck } = loadTs('lib/flagdeck.ts');
 assert.doesNotMatch(workContent, /Flagdeck|flagdeck|97\.4%/);
 assert.equal(flagdeck.title, personalProjects.flagdeck[0]);

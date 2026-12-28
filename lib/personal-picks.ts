@@ -1,6 +1,7 @@
 import type { PortfolioFocus } from './portfolio-focus';
 
 export const personalProjects = {
+  traceview: ['TraceView', 'Web Worker로 HAR 요청 5만 건을 분석하고, 타임라인에서 응답 대기와 수신 시간을 구분해 변경 전후를 비교합니다.'],
   flagdeck: ['Flagdeck', '기존 사용자를 유지하며 공개 대상을 넓히고, 가상 사용자 1만 명의 101단계 반복 판정 시간을 97.4% 줄였습니다.'],
   'trip-canvas': ['TripCanvas', 'Vue·Nuxt로 만든 여행 플래너입니다. 방문지를 옮기면 지도 번호와 경비가 바뀌고, 공유 링크로 일정 사본을 엽니다.'],
   rateflow: ['RateFlow', '호텔 요금 엑셀 10만 행에서 오류와 중복을 걸러내고, 정상 변경분 59,120건만 승인한 뒤 복원했습니다.'],
@@ -20,7 +21,7 @@ export const personalProjects = {
 type Slug = keyof typeof personalProjects;
 export const personalPicks: Record<PortfolioFocus, [Slug, Slug, Slug]> = {
   all: ['commerce-admin', 'reviewdesk', 'forma-ui'],
-  platform: ['flagdeck', 'reviewdesk', 'fleetops'],
+  platform: ['traceview', 'flagdeck', 'reviewdesk'],
   commerce: ['trip-canvas', 'stayflow', 'rateflow'],
   publishing: ['access-lens', 'forma-ui', 'campaign-lab'],
 };

@@ -11,7 +11,7 @@ const fileFor = url => path.join(dir, pages || url === '/' ? url + '/index.html'
 const home = fs.readFileSync(fileFor('/'), 'utf8');
 const projects = readData('feProjects');
 const paths = ['/', '/projects', '/projects/fe', '/projects/publish', '/projects/personal', '/projects/relay', '/projects/gittrend-studio',
-  '/projects/flagdeck', '/projects/access-lens', '/projects/forma-ui', '/projects/stayflow', '/projects/canvas-studio', '/projects/classflow', '/projects/campaign-lab', '/projects/fleetops', '/projects/commerce-admin', '/projects/rateflow', '/projects/trip-canvas', '/projects/reviewdesk', ...projects.map(item => '/projects/fe/' + item.slug)];
+  '/projects/traceview', '/projects/flagdeck', '/projects/access-lens', '/projects/forma-ui', '/projects/stayflow', '/projects/canvas-studio', '/projects/classflow', '/projects/campaign-lab', '/projects/fleetops', '/projects/commerce-admin', '/projects/rateflow', '/projects/trip-canvas', '/projects/reviewdesk', ...projects.map(item => '/projects/fe/' + item.slug)];
 let checked = 0;
 for (const url of paths) {
   const html = fs.readFileSync(fileFor(url), 'utf8');
@@ -103,11 +103,11 @@ for (const url of paths) {
         ['commerce-admin', 'reviewdesk', 'forma-ui']);
       assert.ok(!html.includes('class="personal-project"'));
     } else {
-      assert.equal(html.match(/class="personal-project(?: |")/g)?.length, 14);
+      assert.equal(html.match(/class="personal-project(?: |")/g)?.length, 15);
       assert.ok(released < html.indexOf('class="personal-project'));
       assert.ok(!html.includes('<article class="work">'));
       const shortcuts = html.match(/<nav aria-label="개인 프로젝트 바로가기"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
-      assert.equal(shortcuts?.match(/<a href="#[^"]+"[^>]*>/g)?.length, 14);
+      assert.equal(shortcuts?.match(/<a href="#[^"]+"[^>]*>/g)?.length, 15);
       for (const path of paths.filter(item => /^\/projects\/[^/]+$/.test(item) && !['/projects/fe', '/projects/publish', '/projects/personal'].includes(item))) {
         const slug = path.split('/').pop();
         assert.ok(shortcuts.includes('href="#' + slug + '"'), path);
@@ -115,6 +115,24 @@ for (const url of paths) {
         assert.ok(html.includes('href="' + prefix + path + '"'), path);
       }
     }
+  }
+  if (url === '/projects/personal' || url === '/projects/traceview') {
+    const detail = url === '/projects/traceview';
+    const repo = 'https://github.com/starzzangna/traceview';
+    const links = [repo, 'https://starzzangna.github.io/traceview/', prefix + (detail ? '/projects/personal#traceview' : '/projects/traceview')];
+    const text = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '').replace(/<[^>]+>/g, '');
+    const src = '/images/traceview/desktop.png';
+    assert.ok(fs.existsSync(path.join(pages ? dir : path.join(root, 'public'), src)), src);
+    assert.ok(html.includes('src="' + prefix + src + '"') || html.includes('url=' + encodeURIComponent(prefix + src)), src);
+    assert.ok(text.includes('합성 요청 5만 건 파싱·분석 68.02ms'));
+    if (detail) {
+      links.push(prefix + src);
+      for (const file of ['src/domain.ts', 'src/reader.ts', 'src/main.tsx', 'tests/app.spec.ts', 'docs/benchmark.json', 'scripts/benchmark.mjs']) {
+        links.push(repo + '/blob/0ee561d298efe3066807a9c785146068e34c0c96/' + file);
+      }
+      for (const term of ['Web Worker', '변경 전', '변경 후', '327.42', 'HTTP 503', '전체 요청 비교', '389.95 ms', '161.61 ms', '76.61 ms', '8.53 KB', '7.51ms', '7회', '렌더링', '15초', '재시도']) assert.ok(text.includes(term), term);
+    }
+    for (const link of links) assert.ok(html.includes('href="' + link + '"'), url + ' 링크 누락 ' + link);
   }
   if (url === '/projects/personal' || url === '/projects/flagdeck') {
     const detail = url === '/projects/flagdeck';
@@ -410,6 +428,7 @@ for (const url of paths) {
     }
   }
   for (const [, href] of html.matchAll(/<a\b[^>]*?\bhref="([^"]+)"/g)) {
+    if (url === '/projects/traceview' && href === prefix + '/images/traceview/desktop.png') continue;
     if (url === '/projects/flagdeck' && href === prefix + '/images/flagdeck/desktop.png') continue;
     if (url === '/projects/access-lens' && href === prefix + '/images/access-lens/demo.png') continue;
     if (url === '/projects/trip-canvas' && href === prefix + '/images/trip-canvas/desktop.png') continue;
